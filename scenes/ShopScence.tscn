@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ymvw48nkpjp2" path="res://scripts/system/ShopUI.gd" id="1_c1c8f"]
 [ext_resource type="PackedScene" uid="uid://bfmu58pg8g5lw" path="res://scenes/ViewDeckButton.tscn" id="2_fk3mg"]
 [ext_resource type="PackedScene" uid="uid://c77lh3o2xdtr2" path="res://scenes/ItemTrayUI.tscn" id="2_thgkf"]
-[ext_resource type="Texture2D" uid="uid://e2kvh81c6g3u" path="res://assets/Background.png" id="2_xx4ha"]
+[ext_resource type="Texture2D" uid="uid://e2kvh81c6g3u" path="res://assets/background_img/Background.png" id="2_xx4ha"]
 [ext_resource type="PackedScene" uid="uid://b8xrll0shlwvb" path="res://scenes/ActionButton.tscn" id="3_a8qxw"]
 [ext_resource type="PackedScene" uid="uid://b8t6qqb2o0wri" path="res://scenes/DeckViewerUI.tscn" id="3_pxjd2"]
 [ext_resource type="PackedScene" uid="uid://b344qu8jdtf1q" path="res://scenes/ShopShelfUI.tscn" id="4_dm8c0"]
@@ -54,14 +54,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_dm8c0")
-
-[node name="ChangeButton" type="Button" parent="."]
-layout_mode = 0
-offset_left = 1647.0
-offset_top = 814.0
-offset_right = 1844.0
-offset_bottom = 845.0
-text = "Change to Match Scence"
 
 [node name="ActionButton" parent="." instance=ExtResource("3_a8qxw")]
 layout_mode = 1
@@ -170,6 +162,5 @@ size_flags_horizontal = 4
 theme_override_styles/normal = SubResource("StyleBoxFlat_g8al7")
 text = "Skip"
 
-[connection signal="pressed" from="ChangeButton" to="." method="_on_change_button_pressed"]
 [connection signal="action_pressed" from="ActionButton" to="." method="_on_action_button_action_pressed"]
 [connection signal="pressed" from="DraftOverlay/VBoxContainer/SkipButton" to="." method="_on_skip_button_pressed"]

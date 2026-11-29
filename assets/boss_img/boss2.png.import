@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7vf7nhmuewgo"
-path="res://.godot/imported/Active_background.png-639fcae95c1a62f52b785ae4dee14c7c.ctex"
+uid="uid://dqygckv1rougr"
+path="res://.godot/imported/boss2.png-7a341a9f3655a2d6fd8cf48c487913df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Active_background.png"
-dest_files=["res://.godot/imported/Active_background.png-639fcae95c1a62f52b785ae4dee14c7c.ctex"]
+source_file="res://assets/boss_img/boss2.png"
+dest_files=["res://.godot/imported/boss2.png-7a341a9f3655a2d6fd8cf48c487913df.ctex"]
 
 [params]
 

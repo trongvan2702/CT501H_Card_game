@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://d1a7xj4ilwqis"]
 
-[ext_resource type="Texture2D" uid="uid://c7vf7nhmuewgo" path="res://assets/Active_background.png" id="1_jg266"]
+[ext_resource type="Texture2D" uid="uid://c7vf7nhmuewgo" path="res://assets/background_img/Active_background.png" id="1_jg266"]
 [ext_resource type="Script" uid="uid://bfxyyvn2x0nrj" path="res://scripts/ui/ActiveMenuUI.gd" id="1_x1h4y"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b2h7b"]

@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://c0a13yl48glj4"]
 
 [ext_resource type="Script" uid="uid://dmrtufeh4l03u" path="res://scripts/ui/GameOverUI.gd" id="1_xwbna"]
-[ext_resource type="Texture2D" uid="uid://2vvtnqn5fmtq" path="res://assets/GameOver_background.png" id="2_2tmsr"]
+[ext_resource type="Texture2D" uid="uid://2vvtnqn5fmtq" path="res://assets/background_img/GameOver_background.png" id="2_2tmsr"]
 [ext_resource type="PackedScene" uid="uid://b8xrll0shlwvb" path="res://scenes/ActionButton.tscn" id="3_wlqks"]
 
 [sub_resource type="Gradient" id="Gradient_xwbna"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2vvtnqn5fmtq"
-path="res://.godot/imported/GameOver_background.png-bd7c9b6b8646c8d13c62135802d674e4.ctex"
+uid="uid://llearlr20hmu"
+path="res://.godot/imported/CardBackground.png-e6198c8c7bbb5ab84437b959d6c6bb8b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/GameOver_background.png"
-dest_files=["res://.godot/imported/GameOver_background.png-bd7c9b6b8646c8d13c62135802d674e4.ctex"]
+source_file="res://assets/background_img/CardBackground.png"
+dest_files=["res://.godot/imported/CardBackground.png-e6198c8c7bbb5ab84437b959d6c6bb8b.ctex"]
 
 [params]
 

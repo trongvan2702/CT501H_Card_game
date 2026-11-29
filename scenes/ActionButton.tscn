@@ -1,7 +1,7 @@
 [gd_scene load_steps=15 format=3 uid="uid://b8xrll0shlwvb"]
 
 [ext_resource type="Script" uid="uid://caikkuo1yuouc" path="res://scripts/ui/ActionButton.gd" id="1_cbrru"]
-[ext_resource type="Texture2D" uid="uid://ct1f8p8hpcna5" path="res://assets/mainmenu_button_background3.png" id="2_j75sg"]
+[ext_resource type="Texture2D" uid="uid://ct1f8p8hpcna5" path="res://assets/background_img/mainmenu_button_background3.png" id="2_j75sg"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1auvb"]
 content_margin_left = 20.0
@@ -65,7 +65,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SubText" type="Label" parent="Background/VBoxContainer"]
-visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "ingredients"

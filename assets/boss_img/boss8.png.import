@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0tqf5sa73f66"
-path="res://.godot/imported/CardBackgroundBack.png-1e4e1d33e389c86e737fbf54f7f13484.ctex"
+uid="uid://cvec07lwb8wfb"
+path="res://.godot/imported/boss8.png-42817613dd5d76e88c43bb564ff85ea5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/CardBackgroundBack.png"
-dest_files=["res://.godot/imported/CardBackgroundBack.png-1e4e1d33e389c86e737fbf54f7f13484.ctex"]
+source_file="res://assets/boss_img/boss8.png"
+dest_files=["res://.godot/imported/boss8.png-42817613dd5d76e88c43bb564ff85ea5.ctex"]
 
 [params]
 

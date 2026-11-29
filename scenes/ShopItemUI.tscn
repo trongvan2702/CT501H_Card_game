@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cit54kwyfhyif" path="res://assets/IngredientCardPack.png" id="1_qeb8y"]
 [ext_resource type="Script" uid="uid://0ohb15gpxt8m" path="res://scripts/ui/ShopItemUI.gd" id="1_qwe0g"]
-[ext_resource type="Texture2D" uid="uid://cwpy3wcmmy3dm" path="res://assets/mainmenu_button_background2.png" id="3_6qnv1"]
+[ext_resource type="Texture2D" uid="uid://cwpy3wcmmy3dm" path="res://assets/background_img/mainmenu_button_background2.png" id="3_6qnv1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qwe0g"]
 bg_color = Color(0.152941, 0.207843, 0.219608, 1)

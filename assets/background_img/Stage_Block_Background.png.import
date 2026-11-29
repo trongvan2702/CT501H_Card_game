@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://e2kvh81c6g3u"
-path="res://.godot/imported/Background.png-6d72d35f07f42b3845e8764c552bb4fb.ctex"
+uid="uid://d0rachgfqgfbd"
+path="res://.godot/imported/Stage_Block_Background.png-c0553377ff012c768b695d8990e14003.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Background.png"
-dest_files=["res://.godot/imported/Background.png-6d72d35f07f42b3845e8764c552bb4fb.ctex"]
+source_file="res://assets/background_img/Stage_Block_Background.png"
+dest_files=["res://.godot/imported/Stage_Block_Background.png-c0553377ff012c768b695d8990e14003.ctex"]
 
 [params]
 

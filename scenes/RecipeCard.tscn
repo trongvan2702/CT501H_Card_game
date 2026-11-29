@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://b4r7x2laqdvn1"]
 
 [ext_resource type="Script" uid="uid://c85f7yc053to0" path="res://scripts/resources/Recipe/RecipeCard.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://llearlr20hmu" path="res://assets/CardBackground.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://llearlr20hmu" path="res://assets/background_img/CardBackground.png" id="2_bg"]
 [ext_resource type="Texture2D" uid="uid://dgau251i7x4gk" path="res://assets/Apple Green.png" id="3_icon"]
 
 [sub_resource type="StyleBoxFlat" id="SB_card"]

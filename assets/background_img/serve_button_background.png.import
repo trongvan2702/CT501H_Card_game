@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ct1f8p8hpcna5"
-path="res://.godot/imported/mainmenu_button_background3.png-9e8bc9d7d1aa0c8d9aaf5ff0ae303e6f.ctex"
+uid="uid://d12nlyjb72xii"
+path="res://.godot/imported/serve_button_background.png-8953f8955cad9310371da0302f40f6fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mainmenu_button_background3.png"
-dest_files=["res://.godot/imported/mainmenu_button_background3.png-9e8bc9d7d1aa0c8d9aaf5ff0ae303e6f.ctex"]
+source_file="res://assets/background_img/serve_button_background.png"
+dest_files=["res://.godot/imported/serve_button_background.png-8953f8955cad9310371da0302f40f6fb.ctex"]
 
 [params]
 

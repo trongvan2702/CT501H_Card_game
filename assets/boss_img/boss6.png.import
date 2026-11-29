@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwpy3wcmmy3dm"
-path="res://.godot/imported/mainmenu_button_background2.png-e3638765f7bfd4cc31a50bd0f978a13d.ctex"
+uid="uid://bfo7psbws0fqs"
+path="res://.godot/imported/boss6.png-82a6128d416188256599cb1ac94d1b5b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/mainmenu_button_background2.png"
-dest_files=["res://.godot/imported/mainmenu_button_background2.png-e3638765f7bfd4cc31a50bd0f978a13d.ctex"]
+source_file="res://assets/boss_img/boss6.png"
+dest_files=["res://.godot/imported/boss6.png-82a6128d416188256599cb1ac94d1b5b.ctex"]
 
 [params]
 

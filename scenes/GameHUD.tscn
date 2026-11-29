@@ -1,10 +1,10 @@
 [gd_scene load_steps=21 format=3 uid="uid://c110ocoall0qe"]
 
 [ext_resource type="Script" uid="uid://c1ms6d2t1h4qq" path="res://scripts/ui/GameHud.gd" id="1_kej77"]
-[ext_resource type="Texture2D" uid="uid://c7vf7nhmuewgo" path="res://assets/Active_background.png" id="2_n4q7i"]
+[ext_resource type="Texture2D" uid="uid://c7vf7nhmuewgo" path="res://assets/background_img/Active_background.png" id="2_n4q7i"]
 [ext_resource type="FontFile" uid="uid://co2k4kusf8y5p" path="res://assets/font/m6x11.ttf" id="3_n4q7i"]
 [ext_resource type="Texture2D" uid="uid://cjmu7w0j4o1qp" path="res://assets/boss_icon.png" id="4_n4q7i"]
-[ext_resource type="Texture2D" uid="uid://d0rachgfqgfbd" path="res://assets/Stage_Block_Background.png" id="4_tl1up"]
+[ext_resource type="Texture2D" uid="uid://d0rachgfqgfbd" path="res://assets/background_img/Stage_Block_Background.png" id="4_tl1up"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tl1up"]
 texture = ExtResource("2_n4q7i")

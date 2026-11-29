@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://birplmwgy4eqr"]
 
 [ext_resource type="Script" uid="uid://nj8tual7cj00" path="res://scripts/ui/StageClearUI.gd" id="1_4dq85"]
-[ext_resource type="Texture2D" uid="uid://b7jr7j3ir455l" path="res://assets/Stage_end_background.png" id="2_8wnxw"]
+[ext_resource type="Texture2D" uid="uid://b7jr7j3ir455l" path="res://assets/background_img/Stage_end_background.png" id="2_8wnxw"]
 [ext_resource type="PackedScene" uid="uid://b8xrll0shlwvb" path="res://scenes/ActionButton.tscn" id="2_uoprw"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hrwms"]

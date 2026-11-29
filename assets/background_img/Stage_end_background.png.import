@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7jr7j3ir455l"
-path="res://.godot/imported/Stage_end_background.png-2ccbd1265f4ac340257815d93471b56c.ctex"
+path="res://.godot/imported/Stage_end_background.png-d3187a21b13afc194a115a6adf75c000.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Stage_end_background.png"
-dest_files=["res://.godot/imported/Stage_end_background.png-2ccbd1265f4ac340257815d93471b56c.ctex"]
+source_file="res://assets/background_img/Stage_end_background.png"
+dest_files=["res://.godot/imported/Stage_end_background.png-d3187a21b13afc194a115a6adf75c000.ctex"]
 
 [params]
 

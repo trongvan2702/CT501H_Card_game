@@ -1,8 +1,8 @@
-[gd_scene load_steps=18 format=3 uid="uid://cda0d2h04pus5"]
+[gd_scene load_steps=20 format=3 uid="uid://cda0d2h04pus5"]
 
 [ext_resource type="Script" uid="uid://de57s1cpd5cqx" path="res://scripts/system/MatchManager.gd" id="1_cwqus"]
 [ext_resource type="Script" uid="uid://cedsglqj6avwa" path="res://scripts/system/DeckManager.gd" id="2_fw2qv"]
-[ext_resource type="Texture2D" uid="uid://e2kvh81c6g3u" path="res://assets/Background.png" id="2_teeih"]
+[ext_resource type="Texture2D" uid="uid://e2kvh81c6g3u" path="res://assets/background_img/Background.png" id="2_teeih"]
 [ext_resource type="Script" uid="uid://bkftto0vdabx5" path="res://scripts/system/HandManager.gd" id="3_x166i"]
 [ext_resource type="Script" uid="uid://xtuumm8c3oq3" path="res://scripts/system/ScoringSystem.gd" id="4_ugqtu"]
 [ext_resource type="PackedScene" uid="uid://c77lh3o2xdtr2" path="res://scenes/ItemTrayUI.tscn" id="5_fgn4r"]
@@ -12,7 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://d1a7xj4ilwqis" path="res://scenes/ActiveMenuUI.tscn" id="8_6vmik"]
 [ext_resource type="PackedScene" uid="uid://c110ocoall0qe" path="res://scenes/GameHUD.tscn" id="8_as316"]
 [ext_resource type="PackedScene" uid="uid://x7esvyttql6v" path="res://scenes/ScoringStageUI.tscn" id="8_ewu3j"]
+[ext_resource type="Texture2D" uid="uid://d12nlyjb72xii" path="res://assets/background_img/serve_button_background.png" id="11_gr24u"]
 [ext_resource type="PackedScene" uid="uid://birplmwgy4eqr" path="res://scenes/StageClearUI.tscn" id="11_tau8w"]
+[ext_resource type="Texture2D" uid="uid://bp54tmo5em4ca" path="res://assets/background_img/discard_button_background.png" id="12_yeipg"]
 [ext_resource type="PackedScene" uid="uid://upi64xsbysse" path="res://scenes/HomeButton.tscn" id="14_5gv0i"]
 [ext_resource type="PackedScene" uid="uid://c0a13yl48glj4" path="res://scenes/GameOverUI.tscn" id="15_45n1x"]
 
@@ -133,10 +135,12 @@ theme_override_constants/separation = 25
 
 [node name="PlayActionButton" parent="VBoxContainer/HBoxContainer" instance=ExtResource("5_ugqtu")]
 layout_mode = 2
+override_texture = ExtResource("11_gr24u")
 
 [node name="DiscardActionButton" parent="VBoxContainer/HBoxContainer" instance=ExtResource("5_ugqtu")]
 layout_mode = 2
 action_type = 1
+override_texture = ExtResource("12_yeipg")
 
 [node name="ActiveMenuUI" parent="." instance=ExtResource("8_6vmik")]
 layout_mode = 1

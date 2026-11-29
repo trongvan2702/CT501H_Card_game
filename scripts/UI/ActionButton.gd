@@ -81,7 +81,7 @@ func update_state(selected_count: int, actions_left: int) -> void:
 		ActionType.DISCARD:
 			sub_label.visible = false
 			is_active = (selected_count > 0 and selected_count <= 5 and actions_left > 0)
-			base_tint = TINT_DISCARD if is_active else TINT_DISABLED
+			base_tint = TINT_NORMAL if is_active else TINT_DISABLED
 			
 		_:
 			sub_label.visible = false
