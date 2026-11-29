@@ -1,9 +1,13 @@
-[gd_scene load_steps=19 format=3 uid="uid://c110ocoall0qe"]
+[gd_scene load_steps=21 format=3 uid="uid://c110ocoall0qe"]
 
 [ext_resource type="Script" uid="uid://c1ms6d2t1h4qq" path="res://scripts/ui/GameHud.gd" id="1_kej77"]
-[ext_resource type="StyleBox" uid="uid://c6ld1bj1digc8" path="res://assets/Style/new_style_box_flat.tres" id="2_n4q7i"]
+[ext_resource type="Texture2D" uid="uid://c7vf7nhmuewgo" path="res://assets/Active_background.png" id="2_n4q7i"]
 [ext_resource type="FontFile" uid="uid://co2k4kusf8y5p" path="res://assets/font/m6x11.ttf" id="3_n4q7i"]
 [ext_resource type="Texture2D" uid="uid://cjmu7w0j4o1qp" path="res://assets/boss_icon.png" id="4_n4q7i"]
+[ext_resource type="Texture2D" uid="uid://d0rachgfqgfbd" path="res://assets/Stage_Block_Background.png" id="4_tl1up"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tl1up"]
+texture = ExtResource("2_n4q7i")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_01611"]
 
@@ -11,18 +15,8 @@
 base_font = ExtResource("3_n4q7i")
 spacing_glyph = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l00so"]
-bg_color = Color(0.627451, 0.341176, 0.109804, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.145098, 0.0666667, 0.0392157, 1)
-border_blend = true
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_01611"]
+texture = ExtResource("4_tl1up")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kej77"]
 
@@ -34,17 +28,17 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d3lhp"]
-bg_color = Color(0.533333, 0.352941, 0.00784314, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
+bg_color = Color(0.615686, 0.34902, 0.0941176, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
 border_color = Color(0.537255, 0.286275, 0.0980392, 1)
 border_blend = true
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
 
 [sub_resource type="FontVariation" id="FontVariation_01611"]
 
@@ -110,33 +104,33 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [node name="GameHud" type="Control"]
-custom_minimum_size = Vector2(223, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 3
 anchors_preset = 0
 offset_left = 15.0
 offset_top = 20.0
-offset_right = 238.0
+offset_right = 265.0
 offset_bottom = 20.0
 scale = Vector2(1.2, 1.2)
 script = ExtResource("1_kej77")
 
 [node name="PanelGameHub" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -112.5
-offset_right = 110.5
-offset_bottom = 259.0
+anchors_preset = -1
+anchor_left = -0.004
+anchor_right = 1.0
+offset_right = -1.0
+offset_bottom = 228.0
 grow_horizontal = 2
-theme_override_styles/panel = ExtResource("2_n4q7i")
+theme_override_styles/panel = SubResource("StyleBoxTexture_tl1up")
 
 [node name="Margin" type="MarginContainer" parent="PanelGameHub"]
 layout_mode = 2
-theme_override_constants/margin_left = 7
-theme_override_constants/margin_top = 7
-theme_override_constants/margin_right = 7
-theme_override_constants/margin_bottom = 7
+theme_override_constants/margin_left = 17
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 17
+theme_override_constants/margin_bottom = 25
 
 [node name="MainVBox" type="VBoxContainer" parent="PanelGameHub/Margin"]
 layout_mode = 2
@@ -148,6 +142,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_01611")
 
 [node name="VBox" type="VBoxContainer" parent="PanelGameHub/Margin/MainVBox/StageBlock"]
 layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="BossName" type="Label" parent="PanelGameHub/Margin/MainVBox/StageBlock/VBox"]
 layout_mode = 2
@@ -156,16 +151,20 @@ theme_override_font_sizes/font_size = 25
 text = "Gutton"
 horizontal_alignment = 1
 
+[node name="Control" type="Control" parent="PanelGameHub/Margin/MainVBox/StageBlock/VBox"]
+visible = false
+layout_mode = 2
+
 [node name="TargetScoreBox" type="PanelContainer" parent="PanelGameHub/Margin/MainVBox/StageBlock/VBox"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_l00so")
+theme_override_styles/panel = SubResource("StyleBoxTexture_01611")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelGameHub/Margin/MainVBox/StageBlock/VBox/TargetScoreBox"]
 layout_mode = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 5
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelGameHub/Margin/MainVBox/StageBlock/VBox/TargetScoreBox/MarginContainer"]
 layout_mode = 2
@@ -284,6 +283,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ScoreBlock" type="PanelContainer" parent="PanelGameHub/Margin/MainVBox"]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bqgk2")
 
@@ -342,6 +342,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ResourceBlock" type="PanelContainer" parent="PanelGameHub/Margin/MainVBox"]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3e5p7")
 

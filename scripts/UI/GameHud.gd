@@ -25,6 +25,8 @@ enum ViewMode { MATCH, SHOP }
 @onready var stage_number_label = $PanelGameHub/Margin/MainVBox/StageBlock/VBox/Stage/Margin/Stage/PanelContainer/PlaysCount
 @onready var boss_image = $PanelGameHub/Margin/MainVBox/StageBlock/VBox/TargetScoreBox/MarginContainer/VBoxContainer/HBoxContainer/BossImage/TextureRect
 
+@onready var main_magrin = $PanelGameHub/Margin
+@onready var StageBlock_Control = $PanelGameHub/Margin/MainVBox/StageBlock/VBox/Control
 # =======================================================
 # KHỞI TẠO VÀ CẬP NHẬT GIAO DIỆN CHÍNH
 # =======================================================
@@ -35,9 +37,12 @@ func _update_visibility_by_mode() -> void:
 	if current_mode == ViewMode.SHOP:
 		score_block.visible = false
 		resource_block.visible = false
+		main_magrin.add_theme_constant_override("margin_top", 10)
+		StageBlock_Control.visible = false
 	else:
 		score_block.visible = true
 		resource_block.visible = true
+		StageBlock_Control.visible = true
 
 # =======================================================
 # CÁC HÀM CẬP NHẬT THÔNG SỐ (Gọi từ MatchManager / ShopUI)
