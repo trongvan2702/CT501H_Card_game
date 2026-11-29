@@ -148,11 +148,6 @@ func _on_skip_button_pressed() -> void:
 	ShopManager.skip_draft_choice()
 	draft_overlay.visible = false
 
-func _on_change_button_pressed() -> void:
-	#StageManager.advance_to_next_stage()
-	get_tree().change_scene_to_file("res://scenes/MatchManager.tscn")
-
-
 func _on_ingredientt_pack_pressed() -> void:
 	ShopManager.buy_ingredient_pack()
 	_update_display_labels()
@@ -234,3 +229,7 @@ func _on_shop_item_clicked(shop_ui_node: ShopItemUI) -> void:
 			
 			ShopManager.reroll_items()
 			GameManager.record_reroll()
+
+
+func _on_action_button_action_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/MatchManager.tscn")
