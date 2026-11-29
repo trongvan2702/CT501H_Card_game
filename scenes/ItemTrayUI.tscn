@@ -1,24 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://c77lh3o2xdtr2"]
+[gd_scene load_steps=4 format=3 uid="uid://c77lh3o2xdtr2"]
 
 [ext_resource type="Script" uid="uid://d4aqknmiblkle" path="res://scripts/ui/ItemTrayUI.gd" id="1_ct7cm"]
+[ext_resource type="Texture2D" uid="uid://5y3k3nhmvrhr" path="res://assets/item_background.png" id="1_oqypr"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rsm01"]
-bg_color = Color(0.286275, 0.286275, 0.286275, 0.607843)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.252028, 0.252028, 0.252027, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qt3xy"]
+texture = ExtResource("1_oqypr")
 
 [node name="ItemTrayWrapper" type="PanelContainer"]
 custom_minimum_size = Vector2(650, 150)
 offset_right = 25.0
 offset_bottom = 38.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_rsm01")
+theme_override_styles/panel = SubResource("StyleBoxTexture_qt3xy")
 script = ExtResource("1_ct7cm")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
@@ -35,4 +27,5 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
+theme_override_font_sizes/font_size = 25
 text = "0/5"

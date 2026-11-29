@@ -138,6 +138,7 @@ theme_override_constants/separation = 60
 
 [node name="DraftTitle" type="Label" parent="DraftOverlay/VBoxContainer"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 36
 text = "Select 1 card"
 horizontal_alignment = 1
 vertical_alignment = 1

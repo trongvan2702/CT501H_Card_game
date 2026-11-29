@@ -29,6 +29,7 @@ AudioManager="*res://scenes/AudioManager.tscn"
 
 window/size/viewport_width=1900
 window/size/viewport_height=950
+window/size/mode=2
 window/stretch/mode="viewport"
 
 [gui]

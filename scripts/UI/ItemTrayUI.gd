@@ -12,7 +12,6 @@ func _ready() -> void:
 	#refresh_tray()
 	pass
 
-# Hàm này thay thế hoàn toàn cho _render_owned_items() cũ của bạn
 func refresh_tray() -> void:
 	# 1. Dọn sạch khay cũ
 	for child in items_container.get_children():

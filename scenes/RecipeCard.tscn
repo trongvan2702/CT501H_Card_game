@@ -27,6 +27,10 @@ corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="SB_mult_chip"]
 bg_color = Color(0.203922, 0.156863, 0.180392, 1)
@@ -39,6 +43,10 @@ corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 2.0
 
 [node name="RecipeCard" type="Control"]
 custom_minimum_size = Vector2(220, 320)
@@ -100,7 +108,7 @@ theme_override_constants/separation = 4
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.78, 0.74, 0.66, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 25
 text = "COMMON"
 vertical_alignment = 1
 
@@ -112,7 +120,7 @@ mouse_filter = 2
 [node name="BadgeLabel" type="Label" parent="CardPanel/Margin/Body/Header/Badge"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 20
 text = "NEW"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -130,7 +138,7 @@ stretch_mode = 5
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.933333, 0.909804, 0.87451, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 25
 text = "Recipe Name"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -146,10 +154,14 @@ alignment = 1
 layout_mode = 2
 mouse_filter = 2
 
+[node name="Control" type="Control" parent="CardPanel/Margin/Body"]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+
 [node name="Chips" type="HBoxContainer" parent="CardPanel/Margin/Body"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 15
 alignment = 1
 
 [node name="ScoreChip" type="PanelContainer" parent="CardPanel/Margin/Body/Chips"]
@@ -161,7 +173,7 @@ theme_override_styles/panel = SubResource("SB_score_chip")
 [node name="ScoreLabel" type="Label" parent="CardPanel/Margin/Body/Chips/ScoreChip"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.933333, 0.678431, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 20
 text = "+0 CRL"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -175,7 +187,7 @@ theme_override_styles/panel = SubResource("SB_mult_chip")
 [node name="MultLabel" type="Label" parent="CardPanel/Margin/Body/Chips/MultChip"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.933333, 0.909804, 0.87451, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 20
 text = "×1"
 horizontal_alignment = 1
 vertical_alignment = 1

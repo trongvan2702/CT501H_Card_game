@@ -72,7 +72,8 @@ func record_reroll() -> void:
 	total_rerolls += 1
 
 func _debug_create_item() -> void:
-	active_items.append(ItemDB.create_item_instance("goldtest3"))
-	active_items.append(ItemDB.create_item_instance("fork"))
-	active_items.append(ItemDB.create_item_instance("last_chance"))
+	#active_items.append(ItemDB.create_item_instance("goldtest3"))
+	#active_items.append(ItemDB.create_item_instance("fork"))
+	#active_items.append(ItemDB.create_item_instance("last_chance"))
 	#active_items.append(ItemDB.create_item_instance("papper_clip"))
+	pass

@@ -52,15 +52,15 @@ func _on_shop_manager_updated() -> void:
 	_update_display_labels()
 
 func _on_open_recipe_pack() -> void:
-	draft_title.text = "Gói Công Thức: Chọn 1 món để Mở khóa hoặc Nâng cấp"
+	draft_title.text = "Recipe Pack: Select 1 item to Unlock or Upgrade"
 	_render_draft_choices("recipe")
 
 func _on_open_ingredient_pack() -> void:
-	draft_title.text = "Gói Nguyên Liệu: Chọn 1 lá để thêm vào Bộ bài"
+	draft_title.text = "Ingredient Pack: Choose 1 card to add to your deck"
 	_render_draft_choices("ingredient")
 
 func _on_open_card_removal() -> void:
-	draft_title.text = "Dịch Vụ Cắt Thẻ: Chọn 1 lá bài để XÓA vĩnh viễn"
+	draft_title.text = "Card Removal: Choose 1 card to PERMANENTLY REMOVE"
 	_render_draft_choices("removal")
 
 # Tạo UI cho phần Item trong Shop
