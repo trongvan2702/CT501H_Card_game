@@ -14,6 +14,7 @@ var current_stage: int = 0
 var current_score: float = 0.0
 var total_dishes_in_stage : int = 0 
 var stage_target_score: float = 0.0
+var pending_boss_discards: int = 0
 
 @export var deck_manager: DeckManager
 @export var hand_manager: HandManager
@@ -82,8 +83,11 @@ func start_new_stage() -> void:
 	
 	current_score = 0.0
 	total_dishes_in_stage = 0
-	GameManager.plays_left = 1
+	pending_boss_discards = 0
+	max_hand_size = 7
+	GameManager.plays_left = 4
 	GameManager.discards_left = 3
+	GameManager.maximum_draw_card = 8
 	
 	_sync_equipped_items()
 	
@@ -101,34 +105,53 @@ func start_new_stage() -> void:
 	_on_state_changed(MatchState.WAIT_FOR_INPUT)
 
 func draw_cards_to_full() -> void:
-	var hand = deck_manager.draw_cards(min(GameManager.max_active_items, max_hand_size - hand_manager.get_cards_in_hand()))
+	var cards_needed = max_hand_size - hand_manager.get_cards_in_hand()
+	var draw_count = min(GameManager.maximum_draw_card, cards_needed)
+	var hand = deck_manager.draw_cards(draw_count)
 	hand_manager.add_cards_to_hand(hand)
 	await get_tree().create_timer(1.0).timeout
 	_on_state_changed(MatchState.WAIT_FOR_INPUT)
-
+	
 @onready var effect_handlers: Dictionary = {
 	"add_money": _effect_add_money,
 	"max_interest_gold": _effect_modify_interest_gold,
 	"add_plays": _effect_add_plays,
 	"add_discards": _effect_add_discards,
+	"set_max_draw": _effect_set_max_draw,
+	"discard_random_cards": _effect_discard_random_cards,
+	"set_max_hand_size": _effect_set_max_hand_size,
+	"downgrade_recipe": _effect_downgrade_recipe,
 	#"play_upgrade_vfx": _effect_play_upgrade_vfx
 }
 
 func _effect_add_plays(amount: int) -> void:
-	print("Hiệu ứng: Tăng ", amount, " lượt Play")
 	GameManager.plays_left += amount
 
 func _effect_add_discards(amount: int) -> void:
-	print("Hiệu ứng: Tăng ", amount, " lượt Discard")
 	GameManager.discards_left += amount
 
 func _effect_add_money(amount: int) -> void:
-	print("Hiệu ứng: Nhận thêm ", amount, "$")
-	GameManager.add_gold(amount) 
+	if amount < 0:
+		var actual_loss = min(GameManager.currency, abs(amount))
+		GameManager.add_gold(-actual_loss)
+	else:
+		GameManager.add_gold(amount)
 
 func _effect_modify_interest_gold(amount: int) -> void:
-	print("Hiệu ứng: Tăng lợi tức ", amount)
 	max_interest_gold = amount
+
+func _effect_set_max_draw(amount: int) -> void:
+	GameManager.maximum_draw_card = amount
+
+func _effect_discard_random_cards(amount: int) -> void:
+	pending_boss_discards += amount
+
+func _effect_set_max_hand_size(amount: int) -> void:
+	max_hand_size = amount
+
+func _effect_downgrade_recipe(recipe: RecipeData) -> void:
+	RecipeDB.downgrade_recipe(recipe)
+	active_menu_ui.refresh_menu()
 
 func apply_meta_effects(effects: Dictionary) -> void:
 	if effects.is_empty(): return
@@ -239,6 +262,14 @@ func _on_play_action_button_action_pressed() -> void:
 	
 	await scoring_stage_ui.finish_scoring_stage()
 	hand_manager.set_hand_minimized(false)
+	
+	if pending_boss_discards > 0:
+		await get_tree().create_timer(0.25).timeout
+		var discarded = await hand_manager.discard_random_cards(pending_boss_discards)
+		GameManager.record_ingredients_discarded(discarded)
+		pending_boss_discards = 0
+		_update_deck_ui()
+	
 	_check_win_condition()
 
 

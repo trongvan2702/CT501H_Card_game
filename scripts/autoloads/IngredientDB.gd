@@ -11,7 +11,6 @@ func _load_function() -> void:
 	var dir = DirAccess.open(path)
 	
 	if dir == null:
-		print("Cannot found IngredientData")
 		return
 	
 	dir.list_dir_begin()

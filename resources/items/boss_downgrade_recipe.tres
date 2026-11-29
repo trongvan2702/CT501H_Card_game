@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://cdtnel7fs77qw"]
+
+[ext_resource type="Texture2D" uid="uid://cnemqdtoymo7b" path="res://assets/boss_img/ boss4.png" id="1_ivwwu"]
+[ext_resource type="Script" uid="uid://du6usaepgn5jg" path="res://scripts/items/boss_downgrade_recipe.gd" id="2_ihlfr"]
+[ext_resource type="Script" uid="uid://b7ouduwjuey1b" path="res://scripts/resources/Item/ItemData.gd" id="2_ivwwu"]
+
+[resource]
+script = ExtResource("2_ivwwu")
+item_id = "boss_downgrade_recipe"
+display_name = "The Spoiler"
+description = "Decrease level of served recipe "
+rarity = 1
+price = 5
+logic_script = ExtResource("2_ihlfr")
+is_boss = true
+item_texture = ExtResource("1_ivwwu")
+metadata/_custom_type_script = "uid://b7ouduwjuey1b"

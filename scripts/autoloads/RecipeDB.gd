@@ -11,7 +11,6 @@ func _load_recipe() -> void:
 	var dir = DirAccess.open(path)
 	
 	if dir == null:
-		print("Cannot found RecipeData")
 		return
 	
 	dir.list_dir_begin()
@@ -139,16 +138,10 @@ func get_random_recipes(count: int) -> Array[RecipeData]:
 		
 	return result
 
-func _debug_print() -> void:
-	var lock_recipe = []
-	var _unlock_recipe = []
-	for recipe in recipes.values():
-		if recipe["unlocked"] == false:
-			lock_recipe.append(recipe["data"].recipe_name)
-		else: 
-			_unlock_recipe.append(recipe["data"].recipe_name)
-	print("Lock recipe: ", lock_recipe)
-	print("Unlock recipe: ", _unlock_recipe)
-
 func get_info(recipe: RecipeData) -> String:
 	return "%s %s" % [recipe.get_info(), RecipeDB.get_recipe_level(recipe.recipe_id)]
+
+func downgrade_recipe(recipe: RecipeData) -> void:
+	var id = recipe.recipe_id
+	if recipes.has(id) and recipes[id]["level"] > 1:
+		recipes[id]["level"] -= 1

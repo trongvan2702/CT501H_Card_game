@@ -10,35 +10,30 @@ var boss_pool: Array = []
 
 func start_new_run(custom_stage: int = 0) -> void:
 	current_stage = custom_stage
-	boss_pool = ["boss_vegetarian", "boss_fatigue", "boss_beefTax"]
-	#boss_pool.shuffle()
+	boss_pool = ["boss_downgrade_recipe", "boss_limit_hand_size", "boss_discard_random", "boss_ingredient_tax", "boss_limit_draw", "boss_fatigue", "boss_vegetarian"]
+	boss_pool.shuffle()
 	_setup_stage_rules()
 
 func advance_to_next_stage() -> void:
 	current_stage += 1
 	_setup_stage_rules()
-	print("Đã chuyển sang màn ", current_stage, ". Mục tiêu: ", get_current_target_score())
 
 func _setup_stage_rules() -> void:
 	if (current_stage + 1) % 3 == 0:
 		_roll_new_boss()
 	else:
 		current_boss = null
-		print("Đây là vòng bình thường.")
 
 func _roll_new_boss() -> void:
 	if boss_pool.is_empty():
-		print("Đã hết Boss trong pool!")
 		return
 	
 	var next_boss_id = boss_pool.pop_front() 
 	
-	print(next_boss_id)
 	current_boss = ItemDB.create_item_instance(next_boss_id)
 	
 	if current_boss != null:
 		current_boss.is_boss_modifier = true 
-		print("CẢNH BÁO BOSS MÀN ", current_stage, ": ", current_boss.item_data.display_name)
 
 func peek_next_boss() -> String:
 	if boss_pool.size() > 0:

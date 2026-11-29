@@ -10,7 +10,6 @@ func _load_items() -> void:
 	var dir = DirAccess.open(path)
 	
 	if dir == null:
-		print("Cannot found ItemData")
 		return
 	
 	dir.list_dir_begin()
@@ -28,7 +27,6 @@ func _load_items() -> void:
 
 func create_item_instance(item_id: String) -> ItemInstance:
 	if not items.has(item_id):
-		print("Cannot find item")
 		return null
 	
 	var data: ItemData = items[item_id]
@@ -89,12 +87,6 @@ func get_random_items(count: int, exclude_ids: Array) -> Array:
 			#print(available_items[selected_index].display_name)
 			
 	return result
-
-func _debug_print() -> void:
-	for item in items:
-		print(item)
-	var itemInst = create_item_instance("beef_lover")
-	print(itemInst)
 
 func _debug_test_item() -> Array[ItemInstance]:
 	var result : Array[ItemInstance] = [create_item_instance("goldtest3"), create_item_instance("spoon"), create_item_instance("fork"), create_item_instance("goldtest1"), create_item_instance("goldtest2")]

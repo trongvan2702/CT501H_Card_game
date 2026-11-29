@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://b6sskdo0fffx1"]
 
-[ext_resource type="Texture2D" uid="uid://dgau251i7x4gk" path="res://assets/Apple Green.png" id="1_8w8n5"]
+[ext_resource type="Texture2D" uid="uid://cofh58cqawt7f" path="res://assets/boss_img/boss5.png" id="1_e4yg0"]
 [ext_resource type="Script" uid="uid://ch3akgn6oui3q" path="res://scripts/items/boss_beeftax.gd" id="2_dv0my"]
 [ext_resource type="Script" uid="uid://b7ouduwjuey1b" path="res://scripts/resources/Item/ItemData.gd" id="2_e4yg0"]
 
@@ -13,5 +13,5 @@ rarity = 1
 price = 5
 logic_script = ExtResource("2_dv0my")
 is_boss = true
-item_texture = ExtResource("1_8w8n5")
+item_texture = ExtResource("1_e4yg0")
 metadata/_custom_type_script = "uid://b7ouduwjuey1b"

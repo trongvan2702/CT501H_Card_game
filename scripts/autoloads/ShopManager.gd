@@ -70,12 +70,11 @@ func reroll_items() -> void:
 		
 		generate_shop_inventory() 
 	else:
-		print("Không đủ tiền reroll!")
+		pass
 
 func buy_item(item_data: ItemData, cost: int) -> void:
 	if GameManager.active_items.size() >= GameManager.max_active_items:
-		print("Túi đồ đã đầy!")
-		return
+				return
 	
 	if current_state != ShopState.BROWSING: return
 	
@@ -87,11 +86,9 @@ func buy_item(item_data: ItemData, cost: int) -> void:
 				GameManager.active_items.append(new_item)
 				
 				shop_item["is_sold_out"] = true # Đánh dấu đã bán thay vì xóa
-				print("Đã mua thành công Item: ", item_data.display_name)
-				# Không gọi emit_signal("shop_updated") ở đây vì UI tự xử lý animation rồi gọi refresh
+								# Không gọi emit_signal("shop_updated") ở đây vì UI tự xử lý animation rồi gọi refresh
 			else:
-				print("Không đủ tiền mua Item!")
-			return
+							return
 
 func buy_recipe_pack() -> void:
 	if current_state != ShopState.BROWSING or stock_recipe_pack <= 0: return
@@ -104,7 +101,7 @@ func buy_recipe_pack() -> void:
 		current_state = ShopState.DRAFTING_RECIPE
 		emit_signal("sig_buy_recipe_pack")
 	else:
-		print("Không đủ tiền mua Gói Công Thức!")
+		pass
 
 func buy_ingredient_pack() -> void:
 	if current_state != ShopState.BROWSING or stock_ingredient_pack <= 0: return
@@ -117,14 +114,13 @@ func buy_ingredient_pack() -> void:
 		current_state = ShopState.DRAFTING_INGREDIENT
 		emit_signal("sig_buy_ingredient_pack")
 	else:
-		print("Không đủ tiền mua gói nguyên liệu!")
+		pass
 
 func buy_card_removal() -> void:
 	if current_state != ShopState.BROWSING or has_used_remove_service: return
 	
 	if GameManager.player_deck.size() <= 3:
-		print("Bộ bài quá mỏng!")
-		return
+				return
 		
 	if GameManager.currency >= card_removal_cost:
 		GameManager.currency -= card_removal_cost
@@ -140,7 +136,7 @@ func buy_card_removal() -> void:
 		current_state = ShopState.REMOVING_CARD
 		emit_signal("sig_remove_card")
 	else:
-		print("Không đủ tiền!")
+		pass
 func select_recipe_choice(choice_index: int) -> void:
 	if current_state != ShopState.DRAFTING_RECIPE: return
 	
@@ -148,11 +144,9 @@ func select_recipe_choice(choice_index: int) -> void:
 	
 	if RecipeDB.recipes[chosen_recipe.recipe_id].unlocked:
 		RecipeDB.upgrade_recipe(chosen_recipe)
-		print("Đã nâng cấp món: ", chosen_recipe.recipe_name)
 	else:
 		RecipeDB.unlock_recipe(chosen_recipe)
-		print("Đã mở khóa món mới: ", chosen_recipe.recipe_name)
-		
+				
 	_close_draft_panel()
 
 
@@ -163,7 +157,6 @@ func select_ingredient_choice(choice_index: int) -> void:
 	
 	# Thêm vào bộ bài gốc của người chơi
 	GameManager.player_deck.append(chosen_ingredient)
-	print("Đã thêm lá bài vào Deck: ", chosen_ingredient.ingredient_data.display_name)
 	
 	_close_draft_panel()
 	
@@ -175,13 +168,11 @@ func select_removal_choice(choice_index: int) -> void:
 	var remove_idx = GameManager.player_deck.find(card_to_remove)
 	if remove_idx != -1:
 		GameManager.player_deck.remove_at(remove_idx)
-		print("Đã vứt bỏ: ", card_to_remove.ingredient_data.display_name)
-		
+				
 	_close_draft_panel()
 
 func skip_draft_choice() -> void:
 	# Người chơi mất tiền nhưng không chọn gì cả
-	print("Người chơi đã bỏ qua lựa chọn.")
 	_close_draft_panel()
 
 func _close_draft_panel() -> void:

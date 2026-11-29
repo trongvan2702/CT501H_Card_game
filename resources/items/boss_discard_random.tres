@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://w7xopk5drbn8"]
+
+[ext_resource type="Texture2D" uid="uid://bwkwn84g0kvix" path="res://assets/boss_img/boss1.png" id="1_7d8lp"]
+[ext_resource type="Script" uid="uid://b7ouduwjuey1b" path="res://scripts/resources/Item/ItemData.gd" id="2_7d8lp"]
+[ext_resource type="Script" uid="uid://xvyornqyigds" path="res://scripts/items/boss_discard_random.gd" id="2_iu0s5"]
+
+[resource]
+script = ExtResource("2_7d8lp")
+item_id = "boss_discard_random"
+display_name = "The Starver"
+description = "Discards 2 random ingredients  per hand played"
+rarity = 1
+price = 5
+logic_script = ExtResource("2_iu0s5")
+is_boss = true
+item_texture = ExtResource("1_7d8lp")
+metadata/_custom_type_script = "uid://b7ouduwjuey1b"

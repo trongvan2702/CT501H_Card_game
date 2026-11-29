@@ -227,3 +227,23 @@ func deselect_all() -> void:
 			card.is_selected = false
 			card._update_visual_state()
 	emit_signal("selection_changed", 0)
+
+func discard_random_cards(count: int) -> int:
+	if card_in_hand.is_empty():
+		return 0
+	deselect_all()
+	var pool := card_in_hand.duplicate()
+	pool.shuffle()
+	
+	# 1. Đẩy 2 lá bị Boss chọn nhô lên & ám đỏ để người chơi nhìn rõ
+	for i in range(mini(count, pool.size())):
+		pool[i].is_selected = true
+		pool[i]._update_visual_state()
+	
+	# 2. Dừng lại 0.45s để người chơi kịp thấy lá nào bị bỏ
+	await get_tree().create_timer(0.15).timeout
+	
+	# 3. Xóa bài, phát âm thanh & dồn lại bố cục tay bài trước khi bốc bài mới
+	var discarded_count := extract_and_remove_selected().size()
+	await get_tree().create_timer(0.25).timeout
+	return discarded_count

@@ -21,7 +21,6 @@ func reset_run_stats() -> void:
 
 func add_gold(amount: int) -> void:
 	currency += amount
-	print("Đã nhận ", amount, " vàng. Số dư: ", currency)
 
 func spend_gold(amount: int) -> bool:
 	if currency >= amount:
@@ -51,8 +50,7 @@ func start_new_run() -> void:
 	reset_run_stats() 
 	_build_starter_deck()
 	_debug_create_item()
-	print("Từ GameManager: Bắt đầu run")
-	StageManager.start_new_run()
+	StageManager.start_new_run(2)
 	RecipeDB.reset_crafted_counts()
 
 func record_serve(score: float) -> void:

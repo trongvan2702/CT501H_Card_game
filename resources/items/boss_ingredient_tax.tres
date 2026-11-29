@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://b00hwirkpv6jq"]
+
+[ext_resource type="Texture2D" uid="uid://cd2wyr040g8vx" path="res://assets/boss_img/boss3.png" id="1_dogtu"]
+[ext_resource type="Script" uid="uid://dqhmh1ijtn2pl" path="res://scripts/items/boss_ingredient_tax.gd" id="2_onms4"]
+[ext_resource type="Script" uid="uid://b7ouduwjuey1b" path="res://scripts/resources/Item/ItemData.gd" id="2_rwc15"]
+
+[resource]
+script = ExtResource("2_rwc15")
+item_id = "boss_ingredient_tax"
+display_name = "The King"
+description = "Lose $1 per card played"
+rarity = 1
+price = 5
+logic_script = ExtResource("2_onms4")
+is_boss = true
+item_texture = ExtResource("1_dogtu")
+metadata/_custom_type_script = "uid://b7ouduwjuey1b"
