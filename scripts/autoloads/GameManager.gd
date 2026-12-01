@@ -44,7 +44,7 @@ func _build_starter_deck() -> void:
 func _ready() -> void:	start_new_run()
 
 func start_new_run() -> void:
-	currency = 100 # Tiền khởi điểm
+	currency = 0 
 	active_items.clear()
 	player_deck.clear()
 	reset_run_stats() 
