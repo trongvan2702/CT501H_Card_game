@@ -80,6 +80,7 @@ func _on_cards_selection_changed(selected_cards: Array) -> void:
 			
 	# Chạy bộ giả lập hệ thống chấm điểm để lấy danh sách ID các món ăn SẼ ĐƯỢC NẤU
 	var cooked_recipe_ids = _simulate_scoring_system(selected_instances)
+	_sort_recipe_rows(cooked_recipe_ids)
 	
 	# Báo cáo kết quả xuống cho từng hàng
 	for row in recipe_list.get_children():
@@ -87,7 +88,29 @@ func _on_cards_selection_changed(selected_cards: Array) -> void:
 			var is_will_be_cooked = cooked_recipe_ids.has(row.recipe_data.recipe_id)
 			row.update_highlight(is_will_be_cooked, selected_ids)
 
-# Copy y hệt thuật toán _create_dishes_from_ingredients trong ScoringSystem
+# Sắp xếp các recipe có thể chế tạo lên đầu danh sách,
+# đồng thời giữ nguyên thứ tự tương đối trong mỗi nhóm.
+func _sort_recipe_rows(cooked_recipe_ids: Array[String]) -> void:
+	var cooked_rows: Array[MenuRecipeRow] = []
+	var uncooked_rows: Array[MenuRecipeRow] = []
+
+	for child in recipe_list.get_children():
+		if not child is MenuRecipeRow:
+			continue
+
+		var row := child as MenuRecipeRow
+		if cooked_recipe_ids.has(row.recipe_data.recipe_id):
+			cooked_rows.append(row)
+		else:
+			uncooked_rows.append(row)
+
+	var sorted_rows: Array[MenuRecipeRow] = []
+	sorted_rows.append_array(cooked_rows)
+	sorted_rows.append_array(uncooked_rows)
+
+	for index in range(sorted_rows.size()):
+		recipe_list.move_child(sorted_rows[index], index)
+
 func _simulate_scoring_system(ingredients: Array[IngredientInstance]) -> Array[String]:
 	var will_cook_ids: Array[String] = []
 	var remaining = ingredients.duplicate()
