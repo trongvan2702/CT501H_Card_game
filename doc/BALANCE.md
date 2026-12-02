@@ -4,7 +4,7 @@
 > Khi đổi số trong code (`StageManager`, `ItemDB`, `ShopManager`, các `.tres`),
 > cập nhật lại file này.
 
-Cập nhật gần nhất: 2026-07-07
+Cập nhật gần nhất: 2026-12-02
 
 ---
 
@@ -13,16 +13,18 @@ Cập nhật gần nhất: 2026-07-07
 **Công thức (code):** `StageManager.get_current_target_score()`
 
 ```
-target = base_target_score[stage / 3] × base_mult[stage % 3]
-        (chia nguyên, index mảng 0-based)
+target = base_target_score[nội bộ/3] × base_mult[nội bộ%3]
+        (nội bộ = StageManager.current_stage, 0-based; UI hiển thị Stage = nội bộ + 1)
+base_target_score = [1, 300, 800, 2000, 5000, 11000, 20000, 35000, 50000]
+base_mult = [1.0, 1.5, 2.0]
 ```
 
-`base_mult = [1.0, 1.5, 2.0]` → trong 3 stage của một nhóm, stage giữa nhóm nhân 1.5,
-stage cuối nhóm nhân 2.0.
+> Bản doc cũ ghi base nhóm 16–18 = 1100 → **đã sửa trong code thành 11000**
+> (2026-12-02), đường cong hiện đồng đều tăng.
 
-### 1.1. Bảng target đầy đủ
+### 1.1. Bảng target đầy đủ (Stage = số hiển thị ra người chơi)
 
-| Stage | Nhóm (`stage/3`) | Hệ số (`stage%3`) | Target |
+| Stage | Nhóm (nội bộ index) | Hệ số | Target |
 |---|---|---|---|
 | 1 | 0 | 1.0 | **1** |
 | 2 | 0 | 1.5 | **1.5** |
@@ -39,10 +41,10 @@ stage cuối nhóm nhân 2.0.
 | 13 | 4 | 1.0 | **5000** |
 | 14 | 4 | 1.5 | **7500** |
 | 15 | 4 | 2.0 | **10000** (boss) |
-| 16 | 5 | 1.0 | **1100** ⚠️ |
-| 17 | 5 | 1.5 | **1650** |
-| 18 | 5 | 2.0 | **2200** (boss) |
-| 19 | 6 | 1.0 | **20000** |
+| 16 | 5 | 1.0 | **11000** |
+| 17 | 5 | 1.5 | **16500** |
+| 18 | 5 | 2.0 | **22000** (boss) |
+| 19 | 6 | 1.0 | **20000** ⚠️ |
 | 20 | 6 | 1.5 | **30000** |
 | 21 | 6 | 2.0 | **40000** (boss) |
 | 22 | 7 | 1.0 | **35000** ⚠️ |
@@ -52,13 +54,15 @@ stage cuối nhóm nhân 2.0.
 | 26 | 8 | 1.5 | **75000** |
 | 27 | 8 | 2.0 | **100000** (boss) |
 
-⚠️ = nhóm có base **thấp hơn** nhóm trước (16–18 < 13–15; 22–24 < 19–21; 25–27 < 22–24).
-Nghi vấn nhập liệu — xem GDD §9.
+⚠️ = target stage đầu nhóm **thấp hơn** boss của nhóm trước (19: 20000 < 18: 22000;
+22: 35000 < 21: 40000; 25: 50000 < 24: 70000) — vẫn còn "méo" giữa các nhóm
+(đã hết lỗi 16–18 = 1100). Xem §6.
 
 ### 1.2. Stage 28 trở đi
 
-`base_target_score` chỉ có 9 phần tử → code sẽ lỗi out-of-bounds từ stage 28.
-Quyết định D-05: **nhân thêm hệ số** — giá trị hệ số **TBD**.
+`base_target_score` chỉ có 9 phần tử → code sẽ lỗi out-of-bounds khi nội bộ index 9
+(tức **Stage hiển thị 28**). Quyết định D-05: **nhân thêm hệ số** — giá trị hệ số
+**TBD**.
 
 | Dự kiến | Giá trị |
 |---|---|
@@ -74,15 +78,17 @@ không cộng dồn "giá trị món" riêng cho từng món như bảng 5.1.
 
 Tay 5 lá, dùng món đã unlock sẵn, **không item**:
 
-| Tình huống | Pipeline: Σ score / Σ mult (gồm base 1.0) | Điểm |
+| Tình huống | Pipeline: Σ score / final_mult | Điểm |
 |---|---|---|
-| 5 lá → 1 món Super Disk + 1 lá rác | (55+80)=135 × (1+0.8)=1.8 | 243 |
-| 5 lá → 2 món Salted Rice (rice+salt, rice+salt) | (16+16)+(12+12)=56 × (1+1.0+1.0)=3.0 | 432 |
-| 5 lá → 1 món Grilled Chicken + 3 lá rác | (22+20+12)=54 × (1+0.5)=1.5 | 81 |
+| 5 lá → 1 món Super Disk (4 lá) + 1 lá rác | (55+80)=135 × 1.8 | 243 |
+| 5 lá → 1 món Gourmet Meal (5 lá, mult 0) | (90+100)=190 × 1.0 | 190 |
+| 4 lá → 2 món Salted Rice (rice+salt, rice+salt) | (40+40)=80 × (1+1+1)=3.0 | 240 |
+| 3 lá → 1 món Grilled Chicken (chicken+salt) | (22+20+12)=54 × 1.5 | 81 |
 
-→ Nếu không có item, điểm/lượt ≈ **80–430** (cao hơn ước tính cũ vì 2 món cộng mult
-cộng dồn). 4 lượt/stage: **320–1700 / stage** (trước item). Từ stage 19 (20000) trở đi
-**không thể đạt được nếu không có item/nâng cấp** — khoảng cách còn lớn hơn trước.
+→ Nếu không có item, điểm/lượt ≈ **80–243** tuỳ cách xếp món (nấu 2 món 2-lá
+cùng lượt cho ~240, gần bằng 1 món 4-lá to). 4 lượt/stage: **~300–900 / stage**
+(trước item). Từ stage 19 (20000) trở đi **không thể đạt được nếu không có
+item/nâng cấp** — cần hiệu chỉnh (xem §6).
 
 ---
 
@@ -91,11 +97,11 @@ cộng dồn). 4 lượt/stage: **320–1700 / stage** (trước item). Từ sta
 | Thông số | Giá trị | Nguồn |
 |---|---|---|
 | Bộ bài khởi đầu | 8 loại × 5 = 40 lá | `GameManager._build_starter_deck()` |
-| Tay bài tối đa | 7 | `MatchManager.max_hand_size` |
+| Tay bài tối đa | 7 (6 khi boss The Crammer) | `MatchManager.max_hand_size` |
 | Chọn tối đa mỗi lượt | 5 | `HandManager.max_select` |
-| Lượt Play / stage | 4 | `MatchManager.start_new_stage()` |
-| Lượt Discard / stage | 3 | `MatchManager.start_new_stage()` |
-| Rút bù sau mỗi lượt | tối đa 5 lá | `MatchManager.draw_cards_to_full()` |
+| Lượt Play / stage | 4 (± item/boss) | `MatchManager.start_new_stage()` |
+| Lượt Discard / stage | 3 (± item/boss) | `MatchManager.start_new_stage()` |
+| Rút bù sau mỗi lượt | tối đa 8 lá (3 khi boss The Miser) | `GameManager.maximum_draw_card`, reset = 8 ở `start_new_stage()` |
 | Lá bỏ | vào discard pile, **không dùng lại trong stage** | D-02 |
 
 **Ghi chú thiết kế:** bộ bài 40 lá, tay 7, chọn 5 → xoay bộ bài 40 lá sau ~8 lượt.
@@ -108,16 +114,17 @@ chủ yếu có tác dụng "giảm số lá rác" chứ ít ảnh hưởng cân
 
 | Mục | Giá trị | Nguồn |
 |---|---|---|
-| Vàng khởi đầu | 100 | `GameManager.start_new_run()` |
-| Thưởng thắng stage (base) | 5 | `MatchManager._win_stage()` |
+| Vàng khởi đầu | **4** (đang ở mức test, xem GDD §9) | `GameManager.start_new_run()` |
+| Thưởng thắng stage (base) | 3–5 = `(index nhóm % 3) + 3` | `StageManager.get_stage_reward()` |
 | Lãi suất | `vàng ÷ 5` (làm tròn xuống) | `MatchManager._win_stage()` |
-| Trần lãi | 5 (tăng bằng effect `max_interest_gold`) | `MatchManager.max_interest_gold` |
+| Trần lãi | 5 (đổi bằng effect `max_interest_gold`) | `MatchManager.max_interest_gold` |
+| Bán item | `max(1, price / 2)` vàng | `ItemCard._calculate_sell_price()` |
 
 ### 3.1. Bảng giá Shop
 
 | Dịch vụ | Giá | Số lần / stage | Ghi chú |
 |---|---|---|---|
-| Item (kệ 3 ô) | 5 (mọi item hiện tại) | không giới hạn theo số lần, nhưng tối đa **5 item trang bị** | D-04 |
+| Item (kệ 3 ô) | theo `ItemData.price` (5 hoặc 10) | không giới hạn số lần, nhưng tối đa **5 item trang bị** | D-04 |
 | Reroll kệ item | 5, +1 mỗi lần reroll | không giới hạn | `ShopManager.reroll_cost` |
 | Gói Công thức | 5 | 1 | chọn 1/3 → mở khóa hoặc +1 cấp |
 | Gói Nguyên liệu | 5 | 1 | chọn 1/3 lá → thêm vào bộ bài |
@@ -125,16 +132,17 @@ chủ yếu có tác dụng "giảm số lá rác" chứ ít ảnh hưởng cân
 
 ### 3.2. Rarity & trọng số rơi
 
-| Rarity | Giá trị | Trọng số | Xác suất (nếu chỉ có 1 rarity trong pool) |
+| Rarity | Giá item hiện có | Trọng số | Xác suất (nếu chỉ có 1 rarity trong pool) |
 |---|---|---|---|
-| 1 — Common | 5 | 80 | 80% |
-| 2 — Uncommon | (chưa định) | 15 | 15% |
-| 3 — Rare | (chưa định) | 3 | 3% |
-| 4 — Legendary | (chưa định) | 2 | 2% |
+| 1 — Common | 5 hoặc 10 | 80 | 80% |
+| 2 — Uncommon | 5 (rice_accumlator) | 15 | 15% |
+| 3 — Rare | (chưa có item) | 3 | 3% |
+| 4 — Legendary | (chưa có item) | 2 | 2% |
 
 Nguồn: `ItemDB._get_rarity_weight()`.
-**Hiện tại mọi item đều rarity 1** → kệ shop luôn ra item thường, không có biến thiên.
-Cần thêm item rarity 2–4 để cơ chế này có ý nghĩa.
+**Hiện chỉ có 1 item rarity 2** (`rice_accumlator`), 20 item thường còn lại rarity 1
+(3 item `goldtest*` là nội dung test — GDD §4.4.5) → kệ shop gần như luôn ra item
+rarity 1. Cần thêm item rarity 2–4 để cơ chế này có ý nghĩa.
 
 ---
 
@@ -182,65 +190,75 @@ số nguyên liệu (xem GDD §9 / câu hỏi về balance).
 
 ### 4.3. Giá trị nguyên liệu
 
-| Ingredient | base_score |
+| Ingredient (id) | base_score |
 |---|---|
-| Beef | 30 |
-| Chicken | 20 |
-| Egg | 20 |
-| Cabbage | 18 |
-| Tomato | 15 |
-| Rice | 12 |
-| Salt | 12 |
-| Pepper | 8 |
+| Beef (beef) | 30 |
+| Chicken (chicken) | 20 |
+| Egg (egg) | 20 |
+| Cabbage (cabbage) | 18 |
+| Tomato (tomato) | 15 |
+| Rice (rice) | 12 |
+| Salt (salt) | 12 |
+| Chili (chili) | 8 |
+
+> Bản doc cũ dùng tên "Pepper" — ingredient thực tế trong `resources/ingredients/`
+> là **chili.tres** (id `chili`). Các recipe/item cũng dùng id `chili`.
 
 ---
 
 ## 5. Bảng nội dung đầy đủ (tham chiếu nhanh)
 
-### 5.1. Recipe
+### 5.1. Recipe (14 — bộ prototype hiện tại)
+
+> Bộ recipe này là **tạm thời**, sẽ thay thế bằng bộ theo archetype (GDD §9).
+> "Giá trị lv1" = `(base_score + Σ base_score nguyên liệu) × (1 + base_mult)`
+> (ingredient: beef 30, chicken 20, egg 20, cabbage 18, tomato 15, rice 12,
+> salt 12, chili 8 — xem §4.3).
 
 | id | Nguyên liệu | base_score | base_mult | bonus_score | bonus_mult | Giá trị lv1 | Unlock |
-|---|---|---|---|---|---|---|---|
-| salted_rice | rice+salt | 16 | 1.0 | 15 | 0.1 | 80 | ✅ |
-| salt_pepper | salt+pepper | 20 | 1.0 | 15 | 0.1 | 80 | ✅ |
-| kimchi | cabbage+pepper | 20 | 0.4 | 15 | 0.1 | 64.4 | ✅ |
-| fresh_salad | tomato+cabbage | 20 | 0.4 | 15 | 0.1 | 74.2 | ✅ |
-| grilled_chicken | chicken+salt | 22 | 0.5 | 15 | 0.1 | 81 | ✅ |
-| beef_steak | beef+pepper | 25 | 0.5 | 15 | 0.1 | 94.5 | ✅ |
-| omelette | egg+egg | 25 | 0.5 | 15 | 0.1 | 97.5 | ✅ |
-| chicken_pepper | chicken+pepper | 30 | 0.8 | 15 | 0.1 | 104.4 | 🔒 |
-| chicken_fried_rice | chicken+pepper+salt | 35 | 0.6 | 20 | 0.2 | 120 | 🔒 |
+|---|---|---:|---:|---:|---:|---:|---|
+| beef_steak | beef+chili | 25 | 0.5 | 15 | 0.1 | 94.5 | ✅ |
 | beef_stew | beef+tomato+salt | 40 | 0.7 | 20 | 0.1 | 164.9 | 🔒 |
-| garden_salad | tomato+beef+chicken+salt | 55 | 0.8 | 25 | 0.3 | 237.6 | 🔒 |
-| super_disk | beef+chicken+cabbage+rice | 55 | 0.8 | 30 | 0.2 | 243 | ✅ |
+| chicken_fried_rice | chicken+chili+salt | 35 | 0.6 | 20 | 0.2 | 120 | 🔒 |
+| chili_chicken | chicken+chili | 30 | 0.8 | 15 | 0.1 | 104.4 | 🔒 |
+| chili_salt | salt+chili | 20 | 1.0 | 15 | 0.1 | 80 | ✅ |
+| fresh_salad | tomato+cabbage | 20 | 0.4 | 15 | 0.1 | 74.2 | ✅ |
+| garden_salad | tomato+chicken+salt+cabbage | 55 | 0.8 | 25 | 0.3 | 216 | 🔒 |
+| gourmet_meal | beef+cabbage+chicken+rice+egg | 90 | 0.0 | 50 | 0.5 | 190 | ✅ |
+| grilled_chicken | chicken+salt | 22 | 0.5 | 15 | 0.1 | 81 | ✅ |
+| kimchi | cabbage+chili | 20 | 0.4 | 15 | 0.1 | 64.4 | ✅ |
 | meat_meat | beef+chicken | 75 | 0.5 | 10 | 0.1 | 187.5 | 🔒 |
+| omelette | egg+egg | 25 | 0.5 | 15 | 0.1 | 97.5 | ✅ |
+| salted_rice | rice+salt | 16 | 1.0 | 15 | 0.1 | 80 | ✅ |
+| super_disk | beef+chicken+cabbage+rice | 55 | 0.8 | 30 | 0.2 | 243 | ✅ |
 
-### 5.2. Item
+### 5.2. Item (21 thường + 7 boss)
 
-| id | Rarity | Giá | Hook | Hiệu ứng |
-|---|---|---|---|---|
-| beef_lover | 1 | 5 | on_ingredient_scored | +8 score / lá Beef |
-| beef_steak_master | 1 | 5 | on_recipe_scored | ×2 mult / món Beef Steak |
-| meatt | 1 | 5 | on_recipe_scored | +2 mult / món Beef Steak |
-| fork | 1 | 5 | on_stage_start | +1 Discard |
-| spoon | 1 | 5 | on_stage_start | +1 Play |
-| rice_accumlator | 1 | 5 | on_play *(chưa nối)* | +8.8 mult nếu ≥3 lá Rice trong lượt |
-| goldtest1 | 1 | 5 | on_ingredient_scored | +1$ / lá Beef *(test)* |
-| goldtest2 | 1 | 5 | on_recipe_scored | +3$ / món Beef Steak *(test)* |
-| goldtest3 | 1 | 5 | after_match | +3$ / stage *(test)* |
-| boss_fatigue | – | – | on_stage_start | −1 Play |
-| boss_vegetarian | – | – | on_ingredient_scored | Beef/Chicken ×0 mult |
-| boss_beefTax | – | – | on_recipe_scored | −5$ / món Beef Steak |
+Chi tiết (giá, rarity, hook, hiệu ứng) xem `GDD.md` §4.4.3–4.4.4. Con số cần chú ý
+đặt cân bằng:
+
+- Giá item: 5 hoặc 10 (theo `ItemData.price`); bán = `max(1, price/2)`.
+- Rarity: 20 item thường = rarity 1, `rice_accumlator` = rarity 2 (GDD §3.6 / §3.2).
+- Boss: 7 con (GDD §4.4.4), không giá mua, không chiếm suất item.
 
 ---
 
 ## 6. Số cần hiệu chỉnh (theo thứ tự ưu tiên)
 
-1. **Bảng target stage 1–3 = 1–2 điểm** → không có ý nghĩa. Cần số thật.
-2. **Nhóm 16–18 (1100) < nhóm 13–15 (5000)** → nghịch đường cong độ khó.
-3. **Target stage 19+ (20000)** không đạt được với 4 lượt × ~250 điểm → cần item/nâng cấp,
-   nhưng shop chỉ có 5 vàng/lần và item thường giá 5 → tăng trưởng quá chậm so với target.
-4. **Hệ số stage 28+** — TBD (D-05).
-5. **Mọi item đều price 5, rarity 1** → kệ shop không có biến thiên, không có "quyết định mua".
-6. **Giá trị món lệch mạnh** (64–243) → 3–4 món 2 lá đã hấp dẫn hơn mọi món 3–4 lá.
-7. **Nâng cấp công thức không đồng đều** theo số nguyên liệu (+32% vs +44%).
+1. **Target Stage 1–3 = 1–2 điểm** → hiện là giá trị test/dạy cơ bản, cần chốt lại.
+2. **Target giữa các nhóm vẫn có đoạn giảm**: Stage 19 (20000) < Stage 18 (22000),
+   Stage 22 (35000) < Stage 21 (40000), Stage 25 (50000) < Stage 24 (70000).
+3. **Target Stage 19+** không đạt được với 4 lượt × khoảng 250 điểm → cần item/nâng
+   cấp, nhưng kinh tế hiện tại (4 vàng đầu, thưởng 3–5) tăng trưởng rất chậm.
+4. **Hệ số Stage 28+** — TBD (D-05); hiện code out-of-bounds ở Stage hiển thị 28.
+5. **Giá trị món lệch mạnh** (64.4–243; Gourmet Meal 190) → recipe 2-lá có Mult
+   cao và khả năng nấu lặp có thể cạnh tranh recipe lớn; cần thiết kế lại theo archetype.
+6. **Nâng cấp recipe không đồng đều** theo số nguyên liệu (+32% Beef Steak vs +44%
+   Salted Rice trong mẫu cũ); cần chuẩn hoá sau khi chốt bộ recipe mới.
+7. **Rarity**: chỉ có 1 item rarity 2, chưa có rarity 3–4; shop chưa tạo nhiều
+   quyết định theo độ hiếm.
+8. **Đầu vào economy**: item giá 5/10 nhưng vàng đầu chỉ 4 → người chơi không
+   mua được item ở shop đầu tiên nếu không thắng stage; cần xác nhận đây là chủ ý.
+
+> Nhóm 16–18 = **11000** đã được sửa, không còn là lỗi 1100. `ItemData.price` và
+> giới hạn 5 item đã được code sử dụng; các ghi chú cũ nói ngược lại đã xoá.

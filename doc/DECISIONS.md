@@ -3,7 +3,7 @@
 > Mỗi quyết định ghi: **vấn đề → lựa chọn → lý do → hệ quả**.
 > Khi một câu hỏi trong `GDD.md` §9 được chốt → chuyển sang đây và gạch khỏi §9.
 
-Cập nhật gần nhất: 2026-07-07
+Cập nhật gần nhất: 2026-12-02
 
 ---
 
@@ -24,7 +24,7 @@ nguyên liệu, lặp lại. Nguyên liệu không khớp món nào → bỏ, kh
 - Nguyên liệu thừa = lãng phí → cần UI cảnh báo "lá này không vào món nào"
   để người chơi hiểu vì sao điểm thấp.
 - Vì game tự chọn, món 2 lá trả điểm thấp hơn món 4 lá là hợp lý, nhưng khoảng cách
-  phải cân lại (xem `BALANCE.md` §6.6).
+  phải cân lại (xem `BALANCE.md` §6).
 
 ---
 
@@ -49,18 +49,20 @@ bao giờ cạn trong 1 stage.
 
 ### D-03 · Boss: cứ 3 stage có 1 boss, không trùng trong 1 run
 
-**Vấn đề:** Run vô hạn nhưng chỉ có 3 boss. Lặp lại hay thêm nội dung?
+**Vấn đề:** Run vô hạn nhưng nội dung boss hữu hạn. Lặp lại hay thêm nội dung?
 
-**Quyết định:** Mỗi stage chia hết cho 3 → 1 boss. Boss được roll ngẫu nhiên và
-**không trùng trong cùng một run**.
+**Quyết định:** Mỗi stage chia hết cho 3 → 1 boss. Boss được roll bằng cách
+lấy từ đầu `boss_pool` (đã `shuffle()`) và **không trùng trong cùng một run**.
 
 **Lý do:** Tránh màn boss lặp lại cùng luật (chán), giữ được cảm giác "boss khác
 nhau" khi leo stage.
 
 **Hệ quả:**
-- **Cần bổ sung nội dung boss**: 3 boss hiện tại chỉ đủ 9 stage. Cần thêm boss
-  mới để chạy sâu hơn — nợ nội dung (GDD §6).
-- Cần cơ chế an toàn khi pool cạn (fallback) — chưa chốt, xem GDD §9.
+- Nội dung boss hiện có **7 con** (GDD §4.4.4) → đủ **21 stage**. Cần thêm boss
+  mới để chạy sâu hơn — nợ nội dung (GDD §6/§9).
+- **Fallback khi pool cạn hiện tại**: `boss_pool` rỗng → các stage boss tiếp theo
+  **không có boss** (code `_roll_new_boss()` trả về im lặng). Chưa chốt có nên
+  vòng lại / random có trùng (xem GDD §9).
 
 ---
 
@@ -69,15 +71,15 @@ nhau" khi leo stage.
 **Vấn đề:** `GameManager.max_active_items = 5` nhưng `ShopManager.buy_item()` không
 kiểm tra → mua vô hạn.
 
-**Quyết định:** Có giới hạn **5 item** đang trang bị (giá trị đã khai báo sẵn trong
-code).
+**Quyết định:** Có giới hạn **5 item** đang trang bị (`GameManager.max_active_items`).
+
+**Trạng thái:** Đã triển khai (trước đây ghi "chưa kiểm tra" — `ShopManager.buy_item()`
+và `ShopUI` giờ đều chặn mua khi đủ 5 item; `ItemTrayUI` hiển thị `n/5` và cho
+bán item, giá `max(1, price / 2)`).
 
 **Hệ quả:**
-- `ShopManager.buy_item()` phải kiểm tra giới hạn và chặn mua (nợ kỹ thuật, GDD §6.3).
-- UI cần hiển thị "kệ item (n/5)" và disable nút mua khi đủ.
-- Boss được trang bị **tạm** trong stage boss → không tính vào 5 item? Cần chốt:
-  hiện `MatchManager` nối boss vào `equipped_items` sau khi copy `active_items`,
-  nên boss **không** chiếm suất 5.
+- Boss được trang bị **tạm** trong stage boss sau khi copy `active_items`, nên
+  boss **không** chiếm suất 5 (D-10).
 
 ---
 
@@ -92,8 +94,8 @@ Từ stage 28 trở đi: **nhân thêm hệ số**. Giá trị hệ số **TBD**
 **Hệ quả:**
 - Cần cơ chế mở rộng bảng hoặc công thức nhân ở `StageManager`.
 - Đề xuất ban đầu: ×1.5 cho mỗi nhóm mới — chưa chốt, xem GDD §9.
-- Bảng target hiện tại có chỗ bất thường (nhóm 16–18 = 1100 < nhóm 13–15 = 5000)
-  → cần hiệu chỉnh, xem `BALANCE.md` §1.1.
+- Base nhóm 16–18 đã là **11000** trong code; tài liệu cũ ghi 1100 là lỗi đã sửa.
+- Vẫn còn các đoạn target giảm giữa đầu nhóm và boss nhóm trước (xem `BALANCE.md` §1.1).
 
 ---
 
@@ -105,7 +107,8 @@ Từ stage 28 trở đi: **nhân thêm hệ số**. Giá trị hệ số **TBD**
 (hết lượt chưa đạt target) → Game Over.
 
 **Hệ quả:**
-- Cần màn Game Over (chưa làm — GDD §5).
+- Màn Game Over **đã làm** (`GameOverUI`, kèm màn Match): thống kê run + nút
+  New Run / Main Menu. (Đã cập nhật — mục cũ ghi "chưa làm" là lỗi thời.)
 - Leaderboard/score cuối run: xem xét sau.
 
 ---
@@ -118,8 +121,9 @@ Từ stage 28 trở đi: **nhân thêm hệ số**. Giá trị hệ số **TBD**
 khoá/mở input theo `MatchState`. Không spec layout chi tiết, không đụng hướng nghệ
 thuật.
 
-**Hệ quả:** Khi bắt tay vào UI, có thể bổ sung một mục "UI Spec" riêng (hoặc mở rộng
-GDD §5) mà không phải sửa lại phần luật chơi.
+**Trạng thái (cập nhật 2026-12-02):** các màn đã được xây dựng (GDD §5). Phần lớn
+layout do `.tscn` quy định; quyết định này được **vượt qua dần** — các thay đổi UI
+mới nên cập nhật GDD §5 theo mức "có gì / ai dùng nó" thay vì chỉ liệt kê.
 
 ---
 
@@ -129,8 +133,8 @@ GDD §5) mà không phải sửa lại phần luật chơi.
 `DECISIONS.md`). Không sửa code trong lần này; toàn bộ phát hiện về bug được liệt kê
 ở GDD §6.
 
-**Hệ quả:** GDD §6 hiện có 14 nợ kỹ thuật cần xử lý ở lần sau (theo thứ tự ưu tiên
-trong `BALANCE.md` §6 cho phần cân bằng).
+**Hệ quả:** GDD §6 hiện có **14 mục** nợ kỹ thuật (một số mục cũ đã được khắc phục
+và được ghi chú tại chỗ, ví dụ giới hạn 5 item, giá `ItemData.price`).
 
 ---
 
