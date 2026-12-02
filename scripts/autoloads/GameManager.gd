@@ -44,13 +44,13 @@ func _build_starter_deck() -> void:
 func _ready() -> void:	start_new_run()
 
 func start_new_run() -> void:
-	currency = 0 
+	currency = 4
 	active_items.clear()
 	player_deck.clear()
 	reset_run_stats() 
 	_build_starter_deck()
 	_debug_create_item()
-	StageManager.start_new_run(2)
+	StageManager.start_new_run(0)
 	RecipeDB.reset_crafted_counts()
 
 func record_serve(score: float) -> void:

@@ -11,7 +11,7 @@ extends Node
 @export var sfx_buy_item_click: AudioStream
 @export var sfx_sell_item_click: AudioStream
 @export var sfx_finish_stage: AudioStream
-#@export var sfx_sell_item_click: AudioStream
+@export var sfx_deck_open_click: AudioStream
 #@export var sfx_buy_item_click: AudioStream
 #@export var sfx_sell_item_click: AudioStream
 #@export var sfx_buy_item_click: AudioStream
@@ -96,3 +96,6 @@ func play_sell_item() -> void:
 
 func play_finish_stage() -> void:
 	_play_stream(sfx_finish_stage, 1.0)
+
+func play_open_deck() -> void:
+	_play_stream(sfx_deck_open_click, 1.0)

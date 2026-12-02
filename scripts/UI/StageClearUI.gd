@@ -15,6 +15,7 @@ signal continue_pressed
 @onready var service_clear_value = $CenterContainer/MainPanel/Margin/VBoxContainer/Currency/Margin/MoneyVBox/TotalScoreRow/Value
 @onready var interest_bonus_value = $CenterContainer/MainPanel/Margin/VBoxContainer/Currency/Margin/MoneyVBox/InterestRow/Value
 @onready var item_bonus_value = $CenterContainer/MainPanel/Margin/VBoxContainer/Currency/Margin/MoneyVBox/ItemRow/Value
+@onready var remain_play_value = $CenterContainer/MainPanel/Margin/VBoxContainer/Currency/Margin/MoneyVBox/RemainPlayRow/Value
 
 @onready var total_money_value = $CenterContainer/MainPanel/Margin/VBoxContainer/TotalScoreRow/Value
 @onready var continue_btn: ActionButton = $CenterContainer/MainPanel/Margin/VBoxContainer/ContinueButton
@@ -35,12 +36,13 @@ func display_summary(
 	dishes_cooked: int,
 	base_reward_gold: int,
 	interest_gold: int,
+	remain_play_gold: int,
 	item_effects: Dictionary
 ) -> void:
 	
 	visible = true
 	
-	stage_info_label.text = "SERVICE %d" % current_stage
+	stage_info_label.text = "SERVICE %d" % [current_stage + 1]
 	
 	if StageManager.current_boss != null:
 		boss_name_label.text = StageManager.current_boss.item_data.display_name.to_upper()
@@ -59,7 +61,15 @@ func display_summary(
 		interest_bonus_value.text = _create_dollar_string(interest_gold)
 	else:
 		interest_row.visible = false
+	
+	var remain_row = remain_play_value.get_parent()
+	if remain_play_gold > 0:
+		remain_row.visible = true
+		remain_play_value.text = _create_dollar_string(remain_play_gold)
+	else:
+		remain_row.visible = false
 		
+	
 	# Xử lý Item Bonus (Ẩn nếu không có)
 	var total_item_gold = 0
 	if item_effects.has("add_money"):

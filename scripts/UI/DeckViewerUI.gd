@@ -20,6 +20,7 @@ func _ready() -> void:
 	close_button.pressed.connect(_on_close_button_pressed)
 
 func _on_close_button_pressed() -> void:
+	AudioManager.play_button_click()
 	visible = false
 
 # ========================================================
@@ -136,4 +137,5 @@ func _create_card_stack(sample_card: IngredientInstance, total_count: int, remai
 func _on_overlay_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			AudioManager.play_button_click()
 			visible = false 

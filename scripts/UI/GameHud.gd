@@ -102,7 +102,7 @@ func update_stage_info() -> void:
 	else:
 		stage_title_label.text = "Current Stage:"
 		
-	stage_number_label.text = str(StageManager.current_stage)
+	stage_number_label.text = str(StageManager.current_stage + 1)
 	
 	target_score_label.text = str(StageManager.get_current_target_score())
 	

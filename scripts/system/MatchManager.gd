@@ -330,6 +330,7 @@ func _win_stage() -> void:
 		dishes_cooked,
 		base_gold,
 		interest_gold,
+		GameManager.plays_left,
 		end_stage_effects
 	)
 	

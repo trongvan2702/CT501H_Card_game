@@ -78,4 +78,5 @@ func _on_mouse_exited() -> void:
 
 func _on_click_area_pressed() -> void:
 	# Bạn có thể thêm Tween thu nhỏ nhẹ ở đây để tạo cảm giác bấm nút nếu muốn
+	AudioManager.play_open_deck()
 	emit_signal("deck_opened")

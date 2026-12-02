@@ -28,7 +28,7 @@ func display_game_over() -> void:
 	var boss_name := "NABERIUS"
 	if StageManager.current_boss != null:
 		boss_name = StageManager.current_boss.item_data.display_name.to_upper()
-	stage_boss_label.text = "SERVICE %d - %s" % [StageManager.current_stage, boss_name]
+	stage_boss_label.text = "SERVICE %d - %s" % [StageManager.current_stage + 1, boss_name]
 	
 	# 2. Đổ toàn bộ chỉ số từ GameManager lên UI
 	best_serve_value.text = str(round(GameManager.best_serve_score))
