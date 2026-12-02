@@ -3,7 +3,7 @@ extends MarginContainer
 
 signal action_pressed()
 
-enum ActionType { PLAY, DISCARD, CONTINUE, MAIN_PLAY, SETTINGS, EXIT, NEW_RUN, MAIN_MENU, MOVE_TO_MATCH}
+enum ActionType { PLAY, DISCARD, CONTINUE, MAIN_PLAY, SETTINGS, EXIT, NEW_RUN, MAIN_MENU, MOVE_TO_MATCH, ENDLESS_MODE}
 
 @export var action_type: ActionType = ActionType.PLAY
 # (Tùy chọn) Cho phép đổi ảnh riêng cho từng nút ngoài Inspector nếu muốn khác mặc định
@@ -64,7 +64,10 @@ func _ready() -> void:
 		ActionType.MOVE_TO_MATCH:
 			title_label.text = "OPEN DOORS"
 			sub_label.visible = false
-	
+		ActionType.ENDLESS_MODE:
+			title_label.text = "ENDLESS MODE"
+			sub_label.visible = false
+			
 	click_area.mouse_entered.connect(_on_mouse_entered)
 	click_area.mouse_exited.connect(_on_mouse_exited)
 	click_area.pressed.connect(_on_pressed)

@@ -24,6 +24,7 @@ var max_hand_size: int = 7
 var max_interest_gold: int = 5
 var equipped_items: Array = []
 const MAX_EQUIPPED_ITEMS: int = 5
+const FINAL_STAGE_INDEX: int = 0
 
 @onready var owned_items_tray = $Item
 @onready var play_action_btn = $VBoxContainer/HBoxContainer/PlayActionButton
@@ -37,6 +38,7 @@ const MAX_EQUIPPED_ITEMS: int = 5
 @onready var stage_clear_ui = $StageClearUI
 @onready var scoring_stage_ui: ScoringStageUI = $ScoringStageUI
 @onready var game_over_ui: GameOverUI = $GameOverUI
+@onready var victory_ui: VictoryUI = $VictoryUI
 
 func _ready() -> void:
 	start_new_stage()
@@ -323,19 +325,21 @@ func _win_stage() -> void:
 	
 	AudioManager.play_finish_stage()
 	# HƯỚNG DẪN UI HIỂN THỊ
-	stage_clear_ui.display_summary(
-		current_stage,
-		current_score,
-		stage_target_score,
-		dishes_cooked,
-		base_gold,
-		interest_gold,
-		GameManager.plays_left,
-		end_stage_effects
-	)
-	
-	# CHỜ NGƯỜI CHƠI BẤM NÚT CONTINUE
-	await stage_clear_ui.continue_pressed
+	if current_stage == FINAL_STAGE_INDEX:
+		victory_ui.display_victory()
+		await victory_ui.endless_pressed
+	else:
+		stage_clear_ui.display_summary(
+			current_stage,
+			current_score,
+			stage_target_score,
+			dishes_cooked,
+			base_gold,
+			interest_gold,
+			GameManager.plays_left,
+			end_stage_effects
+		)
+		await stage_clear_ui.continue_pressed
 	
 	GameManager.add_gold(total_earned)
 	StageManager.advance_to_next_stage()
