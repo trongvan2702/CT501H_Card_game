@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Script" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" path="res://resources/ingredients/chicken.tres" id="3_chicken"]
+[ext_resource type="Resource" path="res://resources/ingredients/salt.tres" id="4_salt"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "chicken_supper"
+recipe_name = "Chicken Supper"
+description = "Chicken Supper"
+default_unlocked = false
+rarity = 2
+min_ingredient = 2
+max_ingredient = 5
+required_ingredients = Array[ExtResource("2_ingredient")]([ExtResource("3_chicken"), ExtResource("4_salt")])
+base_score = 34.0
+base_mult = 0.66
+bonus_score_per_level = 13.0
+bonus_mult_per_level = 0.13

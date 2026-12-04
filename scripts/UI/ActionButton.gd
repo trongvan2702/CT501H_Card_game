@@ -6,7 +6,6 @@ signal action_pressed()
 enum ActionType { PLAY, DISCARD, CONTINUE, MAIN_PLAY, SETTINGS, EXIT, NEW_RUN, MAIN_MENU, MOVE_TO_MATCH, ENDLESS_MODE}
 
 @export var action_type: ActionType = ActionType.PLAY
-# (Tùy chọn) Cho phép đổi ảnh riêng cho từng nút ngoài Inspector nếu muốn khác mặc định
 @export var override_texture: Texture2D = null
 
 @onready var bg_panel: PanelContainer = $Background

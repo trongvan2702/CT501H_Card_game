@@ -72,7 +72,7 @@ func extract_and_remove_selected() -> Array[IngredientInstance]:
 	for card in card_in_hand:
 		if card.is_selected:
 			extracted_cards.append(card.ingredient_instance)
-			card.queue_free()
+			_animate_card_discard(card)
 		else:
 			remained_cards.append(card)
 	
@@ -81,10 +81,19 @@ func extract_and_remove_selected() -> Array[IngredientInstance]:
 	emit_signal("cards_selection_changed", [])
 	
 	update_hand_layout()
-	
 	_play_discard_sounds(extracted_cards.size())
 	
 	return extracted_cards
+
+func _animate_card_discard(card: IngredientCard) -> void:
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.z_index = 20
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(card, "position", card.position + Vector2(220.0, -40.0), 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property(card, "rotation", card.rotation + 0.35, 0.22)
+	tween.tween_property(card, "scale", Vector2(0.7, 0.7), 0.22)
+	tween.tween_property(card, "modulate:a", 0.0, 0.22)
+	tween.chain().tween_callback(card.queue_free)
 
 func extract_selected_card_nodes() -> Array[IngredientCard]:
 	var extracted_nodes: Array[IngredientCard] = []

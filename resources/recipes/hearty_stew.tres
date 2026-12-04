@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Script" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" path="res://resources/ingredients/beef.tres" id="3_beef"]
+[ext_resource type="Resource" path="res://resources/ingredients/chicken.tres" id="4_chicken"]
+[ext_resource type="Resource" path="res://resources/ingredients/chili.tres" id="5_chili"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "hearty_stew"
+recipe_name = "Hearty Stew"
+description = "Hearty Stew"
+default_unlocked = false
+rarity = 3
+min_ingredient = 3
+max_ingredient = 5
+required_ingredients = Array[ExtResource("2_ingredient")]([ExtResource("3_beef"), ExtResource("4_chicken"), ExtResource("5_chili")])
+base_score = 65.0
+base_mult = 0.61
+bonus_score_per_level = 28.0
+bonus_mult_per_level = 0.13

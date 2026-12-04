@@ -1,18 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://b8t6qqb2o0wri"]
+[gd_scene load_steps=4 format=3 uid="uid://b8t6qqb2o0wri"]
 
 [ext_resource type="Script" uid="uid://birhregsrmoa2" path="res://scripts/ui/DeckViewerUI.gd" id="1_72ekt"]
+[ext_resource type="Texture2D" uid="uid://q83tppf6bq2w" path="res://assets/background_img/Deck_Viewer_background.png" id="2_0bsxl"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0bsxl"]
-bg_color = Color(0.337575, 0.238912, 0.166933, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.487029, 0.262393, 0.22444, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tq78m"]
+texture = ExtResource("2_0bsxl")
 
 [node name="DeckViewerUi" type="Control"]
 layout_mode = 3
@@ -46,14 +38,14 @@ offset_right = 500.0
 offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_0bsxl")
+theme_override_styles/panel = SubResource("StyleBoxTexture_tq78m")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 40
 
 [node name="MainVBox" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
 y_sort_enabled = true

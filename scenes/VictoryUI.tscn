@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://bs6gybkvl5xeq"]
+[gd_scene load_steps=10 format=3 uid="uid://bs6gybkvl5xeq"]
 
 [ext_resource type="Script" uid="uid://cy3gsstf8nxre" path="res://scripts/ui/VictoryUI.gd" id="1_xftm4"]
 [ext_resource type="Texture2D" uid="uid://bpqdk2q55r45b" path="res://assets/background_img/VictoryBackground.png" id="2_xftm4"]
 [ext_resource type="PackedScene" uid="uid://b8xrll0shlwvb" path="res://scenes/ActionButton.tscn" id="3_lt1y4"]
+[ext_resource type="Texture2D" uid="uid://xt2rxprn6xia" path="res://assets/background_img/button_red.png" id="4_0a2kb"]
 
 [sub_resource type="Gradient" id="Gradient_xwbna"]
 offsets = PackedFloat32Array(0, 0.571942)
@@ -246,3 +247,4 @@ action_type = 7
 [node name="ActionButton" parent="CenterContainer/MainPanel/Margin/VBoxContainer/VBoxContainer" instance=ExtResource("3_lt1y4")]
 layout_mode = 2
 action_type = 9
+override_texture = ExtResource("4_0a2kb")

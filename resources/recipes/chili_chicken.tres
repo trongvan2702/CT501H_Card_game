@@ -1,13 +1,12 @@
-[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://ktrlj0bhwql7"]
+[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3]
 
-[ext_resource type="Texture2D" uid="uid://dgau251i7x4gk" path="res://assets/Apple Green.png" id="1_ww28d"]
-[ext_resource type="Script" uid="uid://ddx85i03riwww" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_07lrs"]
-[ext_resource type="Resource" uid="uid://d1l7p6jeqjo5l" path="res://resources/ingredients/chicken.tres" id="3_pq8lt"]
-[ext_resource type="Resource" uid="uid://c0o6gte05r1uw" path="res://resources/ingredients/chili.tres" id="4_pd4b4"]
-[ext_resource type="Script" uid="uid://c46bs4c7sr6gd" path="res://scripts/resources/Recipe/RecipeData.gd" id="5_fbo8s"]
+[ext_resource type="Script" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Script" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" path="res://resources/ingredients/chicken.tres" id="3_chicken"]
+[ext_resource type="Resource" path="res://resources/ingredients/chili.tres" id="4_chili"]
 
 [resource]
-script = ExtResource("5_fbo8s")
+script = ExtResource("1_recipe")
 recipe_id = "chili_chicken"
 recipe_name = "Chili Chicken"
 description = "Chili Chicken"
@@ -15,10 +14,8 @@ default_unlocked = false
 rarity = 2
 min_ingredient = 2
 max_ingredient = 5
-required_ingredients = Array[ExtResource("2_07lrs")]([ExtResource("3_pq8lt"), ExtResource("4_pd4b4")])
-base_score = 30.0
-base_mult = 0.8
-bonus_score_per_level = 15.0
-bonus_mult_per_level = 0.1
-icon_texture = ExtResource("1_ww28d")
-metadata/_custom_type_script = "uid://c46bs4c7sr6gd"
+required_ingredients = Array[ExtResource("2_ingredient")]([ExtResource("3_chicken"), ExtResource("4_chili")])
+base_score = 36.0
+base_mult = 0.72
+bonus_score_per_level = 14.0
+bonus_mult_per_level = 0.13

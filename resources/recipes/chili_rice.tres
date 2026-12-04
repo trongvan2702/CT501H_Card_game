@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Script" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" path="res://resources/ingredients/rice.tres" id="3_rice"]
+[ext_resource type="Resource" path="res://resources/ingredients/chili.tres" id="4_chili"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "chili_rice"
+recipe_name = "Chili Rice"
+description = "Chili Rice"
+default_unlocked = false
+rarity = 2
+min_ingredient = 2
+max_ingredient = 5
+required_ingredients = Array[ExtResource("2_ingredient")]([ExtResource("3_rice"), ExtResource("4_chili")])
+base_score = 26.0
+base_mult = 1.05
+bonus_score_per_level = 9.0
+bonus_mult_per_level = 0.17

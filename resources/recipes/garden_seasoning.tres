@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Script" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" path="res://resources/ingredients/cabbage.tres" id="3_cabbage"]
+[ext_resource type="Resource" path="res://resources/ingredients/salt.tres" id="4_salt"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "garden_seasoning"
+recipe_name = "Garden Seasoning"
+description = "Garden Seasoning"
+default_unlocked = false
+rarity = 2
+min_ingredient = 2
+max_ingredient = 5
+required_ingredients = Array[ExtResource("2_ingredient")]([ExtResource("3_cabbage"), ExtResource("4_salt")])
+base_score = 30.0
+base_mult = 0.72
+bonus_score_per_level = 11.0
+bonus_mult_per_level = 0.13

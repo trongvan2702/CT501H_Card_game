@@ -1,13 +1,12 @@
-[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://8hcwt8j3e7oi"]
+[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3]
 
-[ext_resource type="Texture2D" uid="uid://cjyslxkqt7bhm" path="res://assets/recipes/FreshSalad.png" id="1_ta837"]
-[ext_resource type="Script" uid="uid://ddx85i03riwww" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_hrkss"]
-[ext_resource type="Resource" uid="uid://bd6kslpcpugp2" path="res://resources/ingredients/tomato.tres" id="3_1s1xw"]
-[ext_resource type="Script" uid="uid://c46bs4c7sr6gd" path="res://scripts/resources/Recipe/RecipeData.gd" id="3_ta837"]
-[ext_resource type="Resource" uid="uid://d28la6ytwm8qc" path="res://resources/ingredients/cabbage.tres" id="4_ji3b6"]
+[ext_resource type="Script" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Script" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" path="res://resources/ingredients/cabbage.tres" id="3_cabbage"]
+[ext_resource type="Resource" path="res://resources/ingredients/tomato.tres" id="4_tomato"]
 
 [resource]
-script = ExtResource("3_ta837")
+script = ExtResource("1_recipe")
 recipe_id = "fresh_salad"
 recipe_name = "Fresh Salad"
 description = "Fresh Salad"
@@ -15,10 +14,8 @@ default_unlocked = true
 rarity = 1
 min_ingredient = 2
 max_ingredient = 5
-required_ingredients = Array[ExtResource("2_hrkss")]([ExtResource("3_1s1xw"), ExtResource("4_ji3b6")])
-base_score = 20.0
-base_mult = 0.4
-bonus_score_per_level = 15.0
-bonus_mult_per_level = 0.1
-icon_texture = ExtResource("1_ta837")
-metadata/_custom_type_script = "uid://c46bs4c7sr6gd"
+required_ingredients = Array[ExtResource("2_ingredient")]([ExtResource("3_cabbage"), ExtResource("4_tomato")])
+base_score = 38.0
+base_mult = 0.39
+bonus_score_per_level = 13.0
+bonus_mult_per_level = 0.09

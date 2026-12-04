@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Script" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" path="res://resources/ingredients/egg.tres" id="3_egg"]
+[ext_resource type="Resource" path="res://resources/ingredients/rice.tres" id="4_rice"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "egg_rice"
+recipe_name = "Egg Rice"
+description = "Egg Rice"
+default_unlocked = true
+rarity = 1
+min_ingredient = 2
+max_ingredient = 5
+required_ingredients = Array[ExtResource("2_ingredient")]([ExtResource("3_egg"), ExtResource("4_rice")])
+base_score = 36.0
+base_mult = 0.55
+bonus_score_per_level = 14.0
+bonus_mult_per_level = 0.11

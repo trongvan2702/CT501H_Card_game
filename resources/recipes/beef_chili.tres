@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3 uid="uid://cypo0oi2ac55r"]
+
+[ext_resource type="Script" uid="uid://c46bs4c7sr6gd" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Script" uid="uid://ddx85i03riwww" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" uid="uid://b2fjhg2qtydg3" path="res://resources/ingredients/beef.tres" id="3_beef"]
+[ext_resource type="Resource" uid="uid://c0o6gte05r1uw" path="res://resources/ingredients/chili.tres" id="4_chili"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "beef_chili"
+recipe_name = "Beef Chili"
+description = "Beef Chili"
+default_unlocked = false
+rarity = 2
+min_ingredient = 2
+max_ingredient = 5
+required_ingredients = Array[ExtResource("2_ingredient")]([ExtResource("3_beef"), ExtResource("4_chili")])
+base_score = 44.0
+base_mult = 0.50
+bonus_score_per_level = 18.0
+bonus_mult_per_level = 0.09

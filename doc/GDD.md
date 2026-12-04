@@ -384,7 +384,7 @@ Tạo file `.tres` trong `resources/recipes/` (type `RecipeData`).
 > (trường `rarity` của recipe chưa được dùng ở đâu — xem §6). Chênh lệch giữa
 > các món đã unlock khá lớn: Super Disk = 243 vs Kimchi = 64 — xem 4.5.
 
-#### 4.4.3. Item thường (21)
+#### 4.4.3. Item thường chính thức (18)
 
 > Giá theo `ItemData.price` trong từng file `.tres`; rarity theo `ItemData.rarity`.
 
@@ -412,7 +412,7 @@ Tạo file `.tres` trong `resources/recipes/` (type `RecipeData`).
 *(Các item `+3 Mult theo nguyên liệu` dùng `ingredient_id` để so khớp, khác
 `beef_lover` so theo `display_name`.)*
 
-#### 4.4.4. Boss (7)
+#### 4.4.4. Boss resource hiện có (8), pool đang dùng (7)
 
 | id | Tên | Hook | Hiệu ứng |
 |---|---|---|---|
@@ -493,7 +493,7 @@ Ngoài ra, `scripts/items/test_BeefBonusItem.gd` tồn tại nhưng **không có
 ### Đã xong ✅
 
 - [x] Data layer: 3 autoload DB (Ingredient/Recipe/Item) tự nạp `.tres`
-- [x] Nội dung khởi điểm: 8 ingredient, 14 recipe, 21 item + 7 boss (+3 item test, mục 4.4.5)
+- [x] Nội dung khởi điểm: 8 ingredient, 14 recipe, 18 item chính thức + 3 item test, 8 boss resource (7 boss trong pool)
 - [x] `DeckManager` (xáo/rút), `HandManager` (chọn/extract, bố cục hình cung)
 - [x] `ScoringSystem`: pipeline trigger, ghép món tự động, score×mult
 - [x] `MatchManager`: vòng đời stage, thắng/thua, meta effect, trình diễn trigger
@@ -512,7 +512,7 @@ Ngoài ra, `scripts/items/test_BeefBonusItem.gd` tồn tại nhưng **không có
 
 - [ ] Nút **Continue** / **Settings** của Main Menu: UI có sẵn, logic để sau
 - [ ] Hệ thống save/load (`user://savegame.save` hiện chỉ dùng để hiện/ẩn nút Continue)
-- [ ] Boss nội dung thêm: hiện 7 con → đủ 21 stage
+- [ ] Boss nội dung thêm: pool hiện có 7 boss → đủ 21 stage; resource có 8 boss nhưng `boss_beeftax` chưa được thêm vào pool
 - [ ] Hệ số target từ stage 28 (TBD — D-05)
 - [ ] Asset art thật (một số item/recipe vẫn dùng ảnh "Apple Green" giữ chỗ)
 - [ ] Item rarity 2–4 (hiện chỉ `rice_accumlator` là rarity 2)

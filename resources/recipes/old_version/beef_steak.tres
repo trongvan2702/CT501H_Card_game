@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://dayvtypwr5va2"]
+
+[ext_resource type="Texture2D" uid="uid://nv6h27gyr5j8" path="res://assets/recipes/BeafSteak.png" id="1_pf0cv"]
+[ext_resource type="Script" uid="uid://ddx85i03riwww" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_pek7e"]
+[ext_resource type="Resource" uid="uid://b2fjhg2qtydg3" path="res://resources/ingredients/beef.tres" id="3_hqfu8"]
+[ext_resource type="Resource" uid="uid://c0o6gte05r1uw" path="res://resources/ingredients/chili.tres" id="4_47md3"]
+[ext_resource type="Script" uid="uid://c46bs4c7sr6gd" path="res://scripts/resources/Recipe/RecipeData.gd" id="5_pxhn3"]
+
+[resource]
+script = ExtResource("5_pxhn3")
+recipe_id = "beef_steak"
+recipe_name = "Beef Steak"
+description = "Beef Steak"
+default_unlocked = true
+rarity = 1
+min_ingredient = 2
+max_ingredient = 5
+required_ingredients = Array[ExtResource("2_pek7e")]([ExtResource("3_hqfu8"), ExtResource("4_47md3")])
+base_score = 25.0
+base_mult = 0.5
+bonus_score_per_level = 15.0
+bonus_mult_per_level = 0.1
+icon_texture = ExtResource("1_pf0cv")
+metadata/_custom_type_script = "uid://c46bs4c7sr6gd"

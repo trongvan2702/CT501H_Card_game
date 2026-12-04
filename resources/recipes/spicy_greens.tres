@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://i238yob8o7un"]
+
+[ext_resource type="Texture2D" uid="uid://dgau251i7x4gk" path="res://assets/Apple Green.png" id="1_nxd2p"]
+[ext_resource type="Script" uid="uid://c46bs4c7sr6gd" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Script" uid="uid://ddx85i03riwww" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" uid="uid://d28la6ytwm8qc" path="res://resources/ingredients/cabbage.tres" id="3_cabbage"]
+[ext_resource type="Resource" uid="uid://c0o6gte05r1uw" path="res://resources/ingredients/chili.tres" id="4_chili"]
+
+[resource]
+script = ExtResource("1_recipe")
+recipe_id = "spicy_greens"
+recipe_name = "Spicy Greens"
+description = "Spicy Greens"
+default_unlocked = true
+rarity = 1
+min_ingredient = 2
+max_ingredient = 5
+required_ingredients = Array[ExtResource("2_ingredient")]([ExtResource("3_cabbage"), ExtResource("4_chili")])
+base_score = 29.0
+base_mult = 0.83
+bonus_score_per_level = 10.0
+bonus_mult_per_level = 0.13
