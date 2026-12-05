@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/Item/ItemData.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/items/SecondServing.gd" id="2_logic"]
+
+[resource]
+script = ExtResource("1_data")
+item_id = "second_serving"
+display_name = "Second Serving"
+description = "Gain +10 Mult from the second recipe onward in a single play."
+rarity = 1
+price = 5
+logic_script = ExtResource("2_logic")
+is_boss = false

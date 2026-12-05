@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/Item/ItemData.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/items/HarvestBasket.gd" id="2_logic"]
+
+[resource]
+script = ExtResource("1_data")
+item_id = "harvest_basket"
+display_name = "Harvest Basket"
+description = "Gain +12 Mult when a play contains both Cabbage and Tomato."
+rarity = 1
+price = 5
+logic_script = ExtResource("2_logic")
+is_boss = false
