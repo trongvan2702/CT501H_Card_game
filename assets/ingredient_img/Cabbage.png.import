@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8ljy8yrxduip"
-path="res://.godot/imported/Egg.png-d5d0b5565e1ed29f3e3152eb78eb0ab6.ctex"
+uid="uid://oogmk35aa7qi"
+path="res://.godot/imported/Cabbage.png-833907c7602901368d80f2029657b747.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Egg.png"
-dest_files=["res://.godot/imported/Egg.png-d5d0b5565e1ed29f3e3152eb78eb0ab6.ctex"]
+source_file="res://assets/ingredient_img/Cabbage.png"
+dest_files=["res://.godot/imported/Cabbage.png-833907c7602901368d80f2029657b747.ctex"]
 
 [params]
 

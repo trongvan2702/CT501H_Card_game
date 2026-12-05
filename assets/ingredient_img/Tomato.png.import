@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpdp8nstlsnlo"
-path="res://.godot/imported/Chicken.png-54f9711a535ce439a54d2afadcb2c0c5.ctex"
+uid="uid://cdqoonurfyus6"
+path="res://.godot/imported/Tomato.png-ae995d259d9832ca82aa8068d844e6d5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Chicken.png"
-dest_files=["res://.godot/imported/Chicken.png-54f9711a535ce439a54d2afadcb2c0c5.ctex"]
+source_file="res://assets/ingredient_img/Tomato.png"
+dest_files=["res://.godot/imported/Tomato.png-ae995d259d9832ca82aa8068d844e6d5.ctex"]
 
 [params]
 

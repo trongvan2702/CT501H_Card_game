@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kt0ixidmc8m"
-path="res://.godot/imported/Rice.png-e9e9ea599793dc884bbfc8c3747a7223.ctex"
+uid="uid://8ljy8yrxduip"
+path="res://.godot/imported/Egg.png-ba3cd350414184b1bda4c2d7be180993.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Rice.png"
-dest_files=["res://.godot/imported/Rice.png-e9e9ea599793dc884bbfc8c3747a7223.ctex"]
+source_file="res://assets/ingredient_img/Egg.png"
+dest_files=["res://.godot/imported/Egg.png-ba3cd350414184b1bda4c2d7be180993.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://oogmk35aa7qi"
-path="res://.godot/imported/Cabbage.png-188616c62b494b6e0851cbc70c9cc28e.ctex"
+uid="uid://d1btulm641tm"
+path="res://.godot/imported/Salt.png-7ee8fe2092a2ec4133375e9460c37b9b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Cabbage.png"
-dest_files=["res://.godot/imported/Cabbage.png-188616c62b494b6e0851cbc70c9cc28e.ctex"]
+source_file="res://assets/ingredient_img/Salt.png"
+dest_files=["res://.godot/imported/Salt.png-7ee8fe2092a2ec4133375e9460c37b9b.ctex"]
 
 [params]
 
