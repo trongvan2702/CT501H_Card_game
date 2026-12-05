@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://cthwcunhafjnp"]
 
-[ext_resource type="Script" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
-[ext_resource type="Script" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
-[ext_resource type="Resource" path="res://resources/ingredients/chicken.tres" id="3_chicken"]
-[ext_resource type="Resource" path="res://resources/ingredients/salt.tres" id="4_salt"]
+[ext_resource type="Script" uid="uid://c46bs4c7sr6gd" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Texture2D" uid="uid://cp1b5cgh86dw8" path="res://assets/recipes/GrilledChicken.png" id="1_u6b4u"]
+[ext_resource type="Script" uid="uid://ddx85i03riwww" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" uid="uid://d1l7p6jeqjo5l" path="res://resources/ingredients/chicken.tres" id="3_chicken"]
+[ext_resource type="Resource" uid="uid://cdurolm1wvtm0" path="res://resources/ingredients/salt.tres" id="4_salt"]
 
 [resource]
 script = ExtResource("1_recipe")
@@ -19,3 +20,4 @@ base_score = 34.0
 base_mult = 0.66
 bonus_score_per_level = 13.0
 bonus_mult_per_level = 0.13
+icon_texture = ExtResource("1_u6b4u")

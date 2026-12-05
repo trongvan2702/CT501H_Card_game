@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3 uid="uid://dfc0nyegcndcd"]
+[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://dfc0nyegcndcd"]
 
+[ext_resource type="Texture2D" uid="uid://bl6f50hou4jmm" path="res://assets/recipes/beef_skillet.png" id="1_l2aoa"]
 [ext_resource type="Script" uid="uid://c46bs4c7sr6gd" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
 [ext_resource type="Script" uid="uid://ddx85i03riwww" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
 [ext_resource type="Resource" uid="uid://b2fjhg2qtydg3" path="res://resources/ingredients/beef.tres" id="3_beef"]
@@ -19,3 +20,4 @@ base_score = 48.0
 base_mult = 0.39
 bonus_score_per_level = 15.0
 bonus_mult_per_level = 0.09
+icon_texture = ExtResource("1_l2aoa")

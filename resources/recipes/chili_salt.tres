@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://citrkgdqneimf"]
 
-[ext_resource type="Script" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
-[ext_resource type="Script" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
-[ext_resource type="Resource" path="res://resources/ingredients/salt.tres" id="3_salt"]
-[ext_resource type="Resource" path="res://resources/ingredients/chili.tres" id="4_chili"]
+[ext_resource type="Texture2D" uid="uid://cnnmh5m0kc401" path="res://assets/recipes/ChiliSalt.png" id="1_csvog"]
+[ext_resource type="Script" uid="uid://c46bs4c7sr6gd" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Script" uid="uid://ddx85i03riwww" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" uid="uid://cdurolm1wvtm0" path="res://resources/ingredients/salt.tres" id="3_salt"]
+[ext_resource type="Resource" uid="uid://c0o6gte05r1uw" path="res://resources/ingredients/chili.tres" id="4_chili"]
 
 [resource]
 script = ExtResource("1_recipe")
@@ -16,6 +17,7 @@ min_ingredient = 2
 max_ingredient = 5
 required_ingredients = Array[ExtResource("2_ingredient")]([ExtResource("3_salt"), ExtResource("4_chili")])
 base_score = 24.0
-base_mult = 1.10
+base_mult = 1.1
 bonus_score_per_level = 8.0
 bonus_mult_per_level = 0.17
+icon_texture = ExtResource("1_csvog")

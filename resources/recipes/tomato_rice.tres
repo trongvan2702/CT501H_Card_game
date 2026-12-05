@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="RecipeData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="RecipeData" load_steps=6 format=3 uid="uid://22k3x5hfl2wk"]
 
-[ext_resource type="Script" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
-[ext_resource type="Script" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
-[ext_resource type="Resource" path="res://resources/ingredients/tomato.tres" id="3_tomato"]
-[ext_resource type="Resource" path="res://resources/ingredients/rice.tres" id="4_rice"]
+[ext_resource type="Texture2D" uid="uid://dfo0ej58mn63o" path="res://assets/recipes/tomato_rice.png" id="1_d0y0b"]
+[ext_resource type="Script" uid="uid://c46bs4c7sr6gd" path="res://scripts/resources/Recipe/RecipeData.gd" id="1_recipe"]
+[ext_resource type="Script" uid="uid://ddx85i03riwww" path="res://scripts/resources/Ingredient/IngredientData.gd" id="2_ingredient"]
+[ext_resource type="Resource" uid="uid://bd6kslpcpugp2" path="res://resources/ingredients/tomato.tres" id="3_tomato"]
+[ext_resource type="Resource" uid="uid://laidu1ia781x" path="res://resources/ingredients/rice.tres" id="4_rice"]
 
 [resource]
 script = ExtResource("1_recipe")
@@ -19,3 +20,4 @@ base_score = 30.0
 base_mult = 0.66
 bonus_score_per_level = 11.0
 bonus_mult_per_level = 0.13
+icon_texture = ExtResource("1_d0y0b")
