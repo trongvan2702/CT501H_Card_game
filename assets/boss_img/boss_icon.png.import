@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjmu7w0j4o1qp"
-path="res://.godot/imported/boss_icon.png-2e158daae9f5f0410be8498c227565f6.ctex"
+path="res://.godot/imported/boss_icon.png-dccfb03b1a5963d521a7435a9da7717b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/boss_icon.png"
-dest_files=["res://.godot/imported/boss_icon.png-2e158daae9f5f0410be8498c227565f6.ctex"]
+source_file="res://assets/boss_img/boss_icon.png"
+dest_files=["res://.godot/imported/boss_icon.png-dccfb03b1a5963d521a7435a9da7717b.ctex"]
 
 [params]
 
