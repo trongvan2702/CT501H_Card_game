@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bsaah3wf6njk2" path="res://assets/items/grain_of_fortune.png" id="1_rhcut"]
 [ext_resource type="Script" uid="uid://b7ouduwjuey1b" path="res://scripts/resources/Item/ItemData.gd" id="2_data"]
-[ext_resource type="Script" path="res://scripts/items/GrainOfFortune.gd" id="2_logic"]
+[ext_resource type="Script" uid="uid://brckl0e5724qr" path="res://scripts/items/GrainOfFortune.gd" id="2_logic"]
 
 [resource]
 script = ExtResource("2_data")
