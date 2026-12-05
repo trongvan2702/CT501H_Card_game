@@ -7,7 +7,8 @@ const ALL_BOSSES: Array[String] = [
 	"boss_ingredient_tax",
 	"boss_limit_draw",
 	"boss_fatigue",
-	"boss_vegetarian"
+	"boss_vegetarian",
+	"boss_beefTax"
 ]
 
 var current_stage: int = 0

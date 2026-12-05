@@ -8,7 +8,7 @@
 script = ExtResource("2_e4yg0")
 item_id = "boss_beefTax"
 display_name = "Beef Tax"
-description = "Noooo I don't like BeefSteak"
+description = "Lose $5 whenever you cook a Beef recipe."
 rarity = 1
 price = 5
 logic_script = ExtResource("2_dv0my")

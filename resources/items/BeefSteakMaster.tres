@@ -6,9 +6,9 @@
 
 [resource]
 script = ExtResource("2_uoj8q")
-item_id = "beef_steak_master"
-display_name = "Beaf Steak Master"
-description = "Beaf Steak Master"
+item_id = "beef_master"
+display_name = "Beef Master"
+description = "Gain ×2 Mult whenever you cook a Beef recipe."
 rarity = 1
 price = 10
 logic_script = ExtResource("2_ss060")
