@@ -1,30 +1,19 @@
-[gd_scene load_steps=18 format=3 uid="uid://vfgreamoesxe"]
+[gd_scene load_steps=20 format=3 uid="uid://vfgreamoesxe"]
 
 [ext_resource type="Script" uid="uid://c8461b64b7ml7" path="res://scripts/resources/Item/ItemCard.gd" id="1_kij46"]
+[ext_resource type="Texture2D" uid="uid://cdtjt5q71pds0" path="res://assets/background_img/item_description_background.png" id="2_kij46"]
+[ext_resource type="Texture2D" uid="uid://geaornhs20ip" path="res://assets/background_img/item_white_description_bacground.png" id="3_iwtqy"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wavvb"]
 load_path = "res://.godot/imported/Apple Green.png-7b60be4ffce52fa665bfc8b27ce85be2.ctex"
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wavvb"]
-bg_color = Color(0.152941, 0.207843, 0.219608, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.151276, 0.151276, 0.151276, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iwtqy"]
+texture = ExtResource("2_kij46")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kij46"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kij46"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8fjy6"]
+texture = ExtResource("3_iwtqy")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iwtqy"]
 bg_color = Color(0.619608, 0.211765, 0, 1)
@@ -89,13 +78,13 @@ offset_right = 51.0
 offset_bottom = 76.04
 grow_horizontal = 2
 mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_wavvb")
+theme_override_styles/panel = SubResource("StyleBoxTexture_iwtqy")
 
 [node name="Margin" type="MarginContainer" parent="DetailTooltip"]
 layout_mode = 2
-theme_override_constants/margin_left = 8
+theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
+theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 8
 
 [node name="VBox" type="VBoxContainer" parent="DetailTooltip/Margin"]
@@ -116,14 +105,14 @@ horizontal_alignment = 1
 
 [node name="ItemDescription" type="PanelContainer" parent="DetailTooltip/Margin/VBox"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_kij46")
+theme_override_styles/panel = SubResource("StyleBoxTexture_8fjy6")
 
 [node name="Margin" type="MarginContainer" parent="DetailTooltip/Margin/VBox/ItemDescription"]
 layout_mode = 2
 theme_override_constants/margin_left = 3
-theme_override_constants/margin_top = 2
+theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 2
+theme_override_constants/margin_bottom = 5
 
 [node name="ItemDesc" type="RichTextLabel" parent="DetailTooltip/Margin/VBox/ItemDescription/Margin"]
 custom_minimum_size = Vector2(160, 0)

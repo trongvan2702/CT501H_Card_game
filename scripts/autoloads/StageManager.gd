@@ -13,7 +13,7 @@ const ALL_BOSSES: Array[String] = [
 
 var current_stage: int = 0
 var base_target_score: Array[float] = [300, 800, 2000, 5000, 11000, 20000, 35000, 50000]
-var base_mult: Array[float] = [1.0, 1.5, 2.0]
+var base_mult: Array[float] = [0.75, 1.0, 1.5]
 
 var current_boss: ItemInstance = null
 var boss_pool: Array[String] = []

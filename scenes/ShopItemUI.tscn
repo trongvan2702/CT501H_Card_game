@@ -1,29 +1,18 @@
-[gd_scene load_steps=20 format=3 uid="uid://bqawqxfg6e866"]
+[gd_scene load_steps=22 format=3 uid="uid://bqawqxfg6e866"]
 
 [ext_resource type="Texture2D" uid="uid://cit54kwyfhyif" path="res://assets/IngredientCardPack.png" id="1_qeb8y"]
 [ext_resource type="Script" uid="uid://0ohb15gpxt8m" path="res://scripts/ui/ShopItemUI.gd" id="1_qwe0g"]
 [ext_resource type="Texture2D" uid="uid://cwpy3wcmmy3dm" path="res://assets/background_img/mainmenu_button_background2.png" id="3_6qnv1"]
+[ext_resource type="Texture2D" uid="uid://cdtjt5q71pds0" path="res://assets/background_img/item_description_background.png" id="3_46tmw"]
+[ext_resource type="Texture2D" uid="uid://geaornhs20ip" path="res://assets/background_img/item_white_description_bacground.png" id="4_gw6h0"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qwe0g"]
-bg_color = Color(0.152941, 0.207843, 0.219608, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.151276, 0.151276, 0.151276, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gw6h0"]
+texture = ExtResource("3_46tmw")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6qnv1"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_46tmw"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ija4"]
+texture = ExtResource("4_gw6h0")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gw6h0"]
 bg_color = Color(0.619608, 0.211765, 0, 1)
@@ -87,19 +76,19 @@ anchor_left = 0.5
 anchor_top = 1.208
 anchor_right = 0.503
 anchor_bottom = 1.208
-offset_left = -91.56
+offset_left = -95.0
 offset_top = 12.056
-offset_right = 92.08
-offset_bottom = 95.056
+offset_right = 94.64
+offset_bottom = 73.056
 grow_horizontal = 2
 mouse_filter = 1
-theme_override_styles/panel = SubResource("StyleBoxFlat_qwe0g")
+theme_override_styles/panel = SubResource("StyleBoxTexture_gw6h0")
 
 [node name="Margin" type="MarginContainer" parent="VisualAnchor/DetailTooltip"]
 layout_mode = 2
-theme_override_constants/margin_left = 8
+theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
+theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 8
 
 [node name="VBox" type="VBoxContainer" parent="VisualAnchor/DetailTooltip/Margin"]
@@ -120,14 +109,14 @@ horizontal_alignment = 1
 
 [node name="ItemDescription" type="PanelContainer" parent="VisualAnchor/DetailTooltip/Margin/VBox"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_46tmw")
+theme_override_styles/panel = SubResource("StyleBoxTexture_7ija4")
 
 [node name="Margin" type="MarginContainer" parent="VisualAnchor/DetailTooltip/Margin/VBox/ItemDescription"]
 layout_mode = 2
 theme_override_constants/margin_left = 3
-theme_override_constants/margin_top = 2
+theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 2
+theme_override_constants/margin_bottom = 5
 
 [node name="ItemDesc" type="RichTextLabel" parent="VisualAnchor/DetailTooltip/Margin/VBox/ItemDescription/Margin"]
 custom_minimum_size = Vector2(160, 0)

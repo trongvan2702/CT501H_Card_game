@@ -15,9 +15,9 @@ script = ExtResource("1_ct7cm")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 2
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 25
 theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
+theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 10
 
 [node name="OwnedItemsTray" type="HBoxContainer" parent="MarginContainer"]
